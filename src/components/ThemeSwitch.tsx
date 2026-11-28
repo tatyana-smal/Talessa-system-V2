@@ -44,7 +44,7 @@ export interface ThemeSwitchProps {
 
 /**
  * Перемикач світлої й темної теми: ставить `data-theme="light|dark"` на `<html>` і запам'ятовує вибір.
- * Темні кольори (`globals.css`) поки діють лише на головній сторінці: макет є тільки для неї.
+ * Темні кольори (`globals.css`) поки діють на головній сторінці, а на інших лише в шапці й підвалі.
  */
 export function ThemeSwitch({ label, disabled = false, loading = false }: ThemeSwitchProps) {
   const theme = useSyncExternalStore(subscribe, readTheme, () => "light" as Theme);

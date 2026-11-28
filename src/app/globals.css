@@ -154,10 +154,13 @@ body {
 }
 
 /*
- * Темна тема (макет Figma «Dark»). Макет є лише для головної сторінки, тому вона вмикається
- * там, де є обгортка .page. data-theme-preview використовує тільки Storybook.
+ * Темна тема (макет Figma «Dark»). Макет є лише для головної сторінки, тому цілком вона вмикається
+ * там, де є обгортка .page; на інших сторінках темні тільки шапка й підвал.
+ * data-theme-preview використовує тільки Storybook.
  */
 :root[data-theme="dark"]:has(.page),
+:root[data-theme="dark"] .header,
+:root[data-theme="dark"] .footer,
 :root[data-theme-preview="dark"] {
   color-scheme: only dark;
 

@@ -673,8 +673,29 @@
 /* ---------- Темна тема головної (макет Figma «Dark») ---------- */
 /* картинки, у яких є окрема темна версія */
 .theme-dark-only { display: none !important; }
-:root[data-theme="dark"] .page .theme-dark-only { display: block !important; }
-:root[data-theme="dark"] .page .theme-light-only { display: none !important; }
+:root[data-theme="dark"] :is(.page, .header, .footer) .theme-dark-only { display: block !important; }
+:root[data-theme="dark"] :is(.page, .header, .footer) .theme-light-only { display: none !important; }
+
+/* шапка й підвал темні на всіх сторінках: короткі змінні старого сайту перераховуємо в них самих */
+:root[data-theme="dark"] .header,
+:root[data-theme="dark"] .footer {
+  --canvas: var(--color-canvas);
+  --surface: var(--color-surface);
+  --line: var(--color-line);
+  --accent: var(--color-accent);
+  --text: var(--color-ink);
+  --text-muted: var(--color-ink-muted);
+  color: var(--color-ink);
+}
+:root[data-theme="dark"] :is(.legal, .yarn) .header { margin-bottom: 0; background: var(--color-canvas); }
+/* на юридичних сторінках темна шапка вміщує весь логотип (на сторінках застосунків це вже задано) */
+:root[data-theme="dark"] .legal .header { min-height: 116px; }
+@media (max-width: 1100px) {
+  :root[data-theme="dark"] .legal .header { min-height: 83px; }
+}
+@media (max-width: 600px) {
+  :root[data-theme="dark"] .legal .header { min-height: 79px; }
+}
 :root[data-theme="dark"] .page .card--app { --tint: color-mix(in srgb, var(--color-line) 70%, transparent); }
 :root[data-theme="dark"] .page .card,
 :root[data-theme="dark"] .page .feature { border-color: var(--color-frame); }
@@ -682,5 +703,5 @@
 :root[data-theme="dark"] .page .feature h2,
 :root[data-theme="dark"] .page .feature p { color: var(--color-chip); }
 :root[data-theme="dark"] .page .feature__media--tint::after { background: color-mix(in srgb, var(--color-line) 30%, transparent); }
-:root[data-theme="dark"] .page .burger { background: var(--canvas); isolation: isolate; } /* в іконці є світлий квадрат-тло */
-:root[data-theme="dark"] .page .burger img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: lighten; }
+:root[data-theme="dark"] .header .burger { background: var(--canvas); isolation: isolate; } /* в іконці є світлий квадрат-тло */
+:root[data-theme="dark"] .header .burger img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: lighten; }
