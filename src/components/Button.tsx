@@ -43,7 +43,7 @@ export const menuLook =
   "aria-busy:bg-fill-menu-pressed aria-busy:shadow-button-pressed";
 
 const primaryLook =
-  "border border-ink bg-ink bg-fill-primary text-canvas shadow-button-primary " +
+  "border border-button bg-button bg-fill-primary text-button-label shadow-button-primary " +
   "not-aria-disabled:not-aria-busy:not-active:hover:bg-fill-primary-focus " +
   "not-aria-disabled:not-aria-busy:not-active:focus-visible:bg-fill-primary-focus " +
   "not-aria-disabled:active:bg-fill-primary-pressed not-aria-disabled:active:shadow-button-pressed " +
@@ -56,15 +56,15 @@ const variants: Record<ButtonVariant, string> = {
     "border border-ink bg-transparent text-ink shadow-button-secondary " +
     "not-aria-disabled:not-aria-busy:not-active:hover:bg-canvas not-aria-disabled:not-aria-busy:not-active:hover:bg-fill-secondary-active " +
     "not-aria-disabled:not-aria-busy:not-active:focus-visible:bg-canvas not-aria-disabled:not-aria-busy:not-active:focus-visible:bg-fill-secondary-active " +
-    "not-aria-disabled:active:bg-canvas not-aria-disabled:active:bg-fill-secondary-active not-aria-disabled:active:shadow-button-pressed " +
-    "aria-busy:bg-canvas aria-busy:bg-fill-secondary-active aria-busy:shadow-button-pressed",
+    "not-aria-disabled:active:bg-canvas not-aria-disabled:active:bg-fill-secondary-pressed not-aria-disabled:active:shadow-button-pressed " +
+    "aria-busy:bg-canvas aria-busy:bg-fill-secondary-pressed aria-busy:shadow-button-pressed",
   arrow: `${primaryLook} h-12 w-24 px-0`,
   arrowMobile:
-    "h-6 w-20 border border-transparent bg-canvas px-0 text-ink shadow-button-arrow-small " +
+    "h-6 w-20 border border-transparent bg-chip px-0 text-chip-ink shadow-button-arrow-small " +
     "not-aria-disabled:not-aria-busy:not-active:hover:bg-fill-arrow-small-active " +
     "not-aria-disabled:not-aria-busy:not-active:focus-visible:bg-fill-arrow-small-active " +
-    "not-aria-disabled:active:bg-fill-arrow-small-active not-aria-disabled:active:shadow-button-pressed " +
-    "aria-busy:bg-fill-arrow-small-active aria-busy:shadow-button-pressed",
+    "not-aria-disabled:active:bg-fill-arrow-small-active not-aria-disabled:active:shadow-chip-pressed " +
+    "aria-busy:bg-fill-arrow-small-active aria-busy:shadow-chip-pressed",
 };
 
 const sizes: Record<ButtonSize, string> = {

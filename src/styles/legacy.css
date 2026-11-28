@@ -669,3 +669,18 @@
   .themesw__knob { width: 24px; height: 24px; }
   .themesw--dark .themesw__knob { translate: 12px 0; }
 }
+
+/* ---------- Темна тема головної (макет Figma «Dark») ---------- */
+/* картинки, у яких є окрема темна версія */
+.theme-dark-only { display: none !important; }
+:root[data-theme="dark"] .page .theme-dark-only { display: block !important; }
+:root[data-theme="dark"] .page .theme-light-only { display: none !important; }
+:root[data-theme="dark"] .page .card--app { --tint: color-mix(in srgb, var(--color-line) 70%, transparent); }
+:root[data-theme="dark"] .page .card,
+:root[data-theme="dark"] .page .feature { border-color: var(--color-frame); }
+:root[data-theme="dark"] .page .card--app h2,
+:root[data-theme="dark"] .page .feature h2,
+:root[data-theme="dark"] .page .feature p { color: var(--color-chip); }
+:root[data-theme="dark"] .page .feature__media--tint::after { background: color-mix(in srgb, var(--color-line) 30%, transparent); }
+:root[data-theme="dark"] .page .burger { background: var(--canvas); isolation: isolate; } /* в іконці є світлий квадрат-тло */
+:root[data-theme="dark"] .page .burger img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: lighten; }

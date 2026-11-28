@@ -4,6 +4,7 @@ import "../globals.css";
 import "../../styles/legacy.css";
 import { fontVariables } from "../fonts";
 import { hasLocale, locales } from "@/i18n/config";
+import { ThemeScript } from "@/components/ThemeScript";
 
 const description = {
   uk: "Талесса (Talessa): застосунки, що турбуються про те, що для нас важливе.",
@@ -28,9 +29,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
 
+  // data-theme ставить ThemeScript ще до першого малювання, тому розбіжність із сервером очікувана
   return (
-    <html lang={lang} className={`${fontVariables} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-body">{children}</body>
+    <html lang={lang} className={`${fontVariables} h-full antialiased`} suppressHydrationWarning>
+      <body className="flex min-h-full flex-col font-body">
+        <ThemeScript />
+        {children}
+      </body>
     </html>
   );
 }

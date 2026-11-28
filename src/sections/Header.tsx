@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
 import logo from "@/assets/img/logo.png";
+import logoDark from "@/assets/img/logo-dark.webp";
 import burger from "@/assets/img/burger.svg";
 import { header } from "@/i18n/strings";
 import { path } from "@/i18n/config";
@@ -65,7 +66,8 @@ export function Header({ lang }: { lang: Lang }) {
   return (
     <header className="header">
       <Link href={path(lang)} className="logo">
-        <Image src={logo} alt="Talessa" priority />
+        <Image src={logo} alt="Talessa" fetchPriority="high" className="theme-light-only" />
+        <Image src={logoDark} alt="Talessa" fetchPriority="high" className="theme-dark-only" />
       </Link>
       <nav ref={navRef} className={`nav ${open ? "nav--open" : ""}`}>
         {links.map((link) => (

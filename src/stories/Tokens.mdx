@@ -94,6 +94,24 @@ import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/bl
   <div className="bg-canvas border border-ink-muted px-4 py-2 text-body shadow-box">box</div>
 </div>
 
+## Темна тема
+
+Блок темної теми в кінці `globals.css` (макет Figma «Dark») замінює значення тих самих токенів; компоненти не мають окремих «темних» класів. Увімкнути в Storybook: кнопка «Тема» у верхній панелі. На сайті тема поки діє на головній сторінці.
+
+| Токен | Світла | Темна |
+|---|---|---|
+| `canvas` | `#fcf1ea` | `#2b211c` |
+| `surface` | `#f9dcc2` | `#44342b` |
+| `line` | `#baaa9e` | `#5c4537` |
+| `accent` | `#805131` | `#f9dcc2` |
+| `ink` | `#402510` | `#e7d9ce` |
+| `ink-muted` | `#6b5646` | `#baaa9e` |
+| `danger` | `#b00020` | `#ffb4ab` (запропоновано) |
+| `button` | `#402510` | `#e7d9ce` |
+| `button-label` | `#fcf1ea` | `#402510` |
+
+Однакові в обох темах: `chip` `#fcf1ea` і `chip-ink` `#402510` (світлі пігулки), `frame` `#402510` (рамки), `tint` `#e7d9ce`. Тіні `shadow-button-*` і заливки `bg-fill-*` теж мають темні значення.
+
 ## Ширина контенту й відстань між секціями
 
 Ширина контенту сторінки — `max-w-page`. Відстань між великими секціями — `mt-section` (на вузьких екранах секції ближче: `mt-8`).

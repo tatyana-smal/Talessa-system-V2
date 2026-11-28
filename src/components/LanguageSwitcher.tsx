@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LANG_COOKIE, hasLocale } from "@/i18n/config";
 import type { Lang } from "@/i18n/config";
-import { menuLook } from "./Button";
 import { Spinner } from "./ButtonContent";
 
 const options: { code: Lang; label: string }[] = [
@@ -39,7 +38,12 @@ const option =
 
 // Активна мова (Figma «Language switch»): hover і focus світлішають, натискання дає тінь усій пігулці
 const activeStates =
-  "cursor-pointer hover:bg-fill-primary-focus focus-visible:bg-fill-primary-focus active:bg-none";
+  "cursor-pointer hover:bg-fill-switch-focus focus-visible:bg-fill-switch-focus active:bg-none";
+
+// Інша мова лежить на світлій пігулці, тому в обох темах виглядає однаково
+const otherLook =
+  "bg-transparent text-chip-ink hover:bg-fill-option-focus focus-visible:bg-fill-option-focus " +
+  "active:bg-fill-option-pressed active:shadow-chip-pressed";
 
 /**
  * Перемикач мови: пігулка показує поточну мову; натискання розгортає її й показує всі мови,
@@ -79,7 +83,7 @@ export function LanguageSwitcher({
       ref={ref}
       role="group"
       aria-label={label}
-      className={`langsw inline-flex items-center gap-0.5 rounded-full border border-line bg-canvas p-1${
+      className={`langsw inline-flex items-center gap-0.5 rounded-full border border-line bg-chip p-1${
         open || blocked ? "" : " has-active:shadow-button-pressed"
       }`}
     >
@@ -103,7 +107,7 @@ export function LanguageSwitcher({
               onClick={() => {
                 if (!blocked) setOpen((value) => !value);
               }}
-              className={`langsw__opt langsw__opt--active ${option}${size} bg-ink text-canvas shadow-button-primary ${
+              className={`langsw__opt langsw__opt--active ${option}${size} bg-button text-canvas shadow-switch ${
                 blocked ? "cursor-not-allowed" : activeStates
               }${disabled ? " opacity-50" : ""}`}
             >
@@ -129,7 +133,7 @@ export function LanguageSwitcher({
               document.cookie = `${LANG_COOKIE}=${code}; path=/; max-age=31536000; samesite=lax`;
               setOpen(false);
             }}
-            className={`btn langsw__opt${hidden ? " langsw__opt--hidden" : ""} ${option}${size} ${menuLook}`}
+            className={`btn langsw__opt${hidden ? " langsw__opt--hidden" : ""} ${option}${size} ${otherLook}`}
           >
             {text}
           </Link>

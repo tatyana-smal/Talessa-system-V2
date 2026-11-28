@@ -43,8 +43,8 @@ export interface ThemeSwitchProps {
 }
 
 /**
- * Перемикач світлої й темної теми. Поки він лише ставить `data-theme="light|dark"` на `<html>` і
- * запам'ятовує вибір; самі темні кольори додамо до токенів, коли буде готовий темний дизайн.
+ * Перемикач світлої й темної теми: ставить `data-theme="light|dark"` на `<html>` і запам'ятовує вибір.
+ * Темні кольори (`globals.css`) поки діють лише на головній сторінці: макет є тільки для неї.
  */
 export function ThemeSwitch({ label, disabled = false, loading = false }: ThemeSwitchProps) {
   const theme = useSyncExternalStore(subscribe, readTheme, () => "light" as Theme);
@@ -67,19 +67,19 @@ export function ThemeSwitch({ label, disabled = false, loading = false }: ThemeS
       onClick={() => {
         if (!blocked) writeTheme(dark ? "light" : "dark");
       }}
-      className={`themesw${dark ? " themesw--dark" : ""} group relative inline-flex h-11 w-17 items-center rounded-full border border-line bg-canvas p-1 text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+      className={`themesw${dark ? " themesw--dark" : ""} group relative inline-flex h-11 w-17 items-center rounded-full border border-line bg-chip p-1 text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
         blocked ? "cursor-not-allowed" : "cursor-pointer"
       }${disabled ? " opacity-50" : ""}`}
     >
       <span
         aria-hidden="true"
-        className={`themesw__knob flex size-9 items-center justify-center rounded-full bg-ink shadow-button-primary transition-transform duration-300 motion-reduce:transition-none ${
+        className={`themesw__knob flex size-9 items-center justify-center rounded-full bg-button shadow-switch transition-transform duration-300 motion-reduce:transition-none ${
           dark ? "translate-x-6" : ""
         } ${
           // Figma «Theme switch»: hover і focus світлішають ручку, натиснутий вигляд як default
           blocked
             ? ""
-            : "group-hover:bg-fill-primary-focus group-focus-visible:bg-fill-primary-focus group-active:bg-none"
+            : "group-hover:bg-fill-switch-focus group-focus-visible:bg-fill-switch-focus group-active:bg-none"
         }`}
       >
         {loading ? (

@@ -6,7 +6,7 @@
 
 - Next.js (App Router), TypeScript, Tailwind CSS v4.
 - Код у `src/` (`src/app/`), стилі й токени в `src/app/globals.css`.
-- Сайт примусово світлий (`color-scheme: only light`).
+- Тема за замовчуванням світла (системну не враховуємо). Темну вмикає `ThemeSwitch`; поки вона діє лише на головній (`.page`), бо макет є тільки для неї. Темні значення токенів у кінці `globals.css`.
 
 ## Робота з Git
 
@@ -34,8 +34,8 @@
 
 - `ButtonLink` (`src/components/ButtonLink.tsx`): посилання у вигляді кнопки, ті самі `variant` і `size`.
 
-- `LanguageSwitcher`, `ThemeSwitch` (поки лише ставить `data-theme`, темних кольорів ще немає), `CheckboxField`; `FormField` вміє `multiline` і `options` (випадний список).
-- Стан default кнопок і полів узято зі старого проєкту (з тінями). Стани hover/focus/disabled тимчасові, їх доведе макет Figma.
+- `LanguageSwitcher`, `ThemeSwitch` (ставить `data-theme` і вмикає темну тему), `CheckboxField`; `FormField` вміє `multiline` і `options` (випадний список).
+- Стани кнопок і перемикачів (default, focus, pressed, processed, disabled) узято з Figma «UI Kit», світлі й темні. Стани полів форми ще тимчасові.
 
 Блоки сторінок (шапка, hero, картки застосунків, дизайн і блог, підвал, форма, юридичні сторінки) лежать у `src/sections/`. Розмітка й розміри перенесені зі старого проєкту як є: `src/styles/legacy.css` (старий App.css; кольори, шрифти, радіуси й тіні з токенів). Кнопки, перемикачі мови й теми, стрілки й поля форми — компоненти зі Storybook у стані default; `legacy.css` лише задає їм розміри в контексті (через класи-маркери `btn`, `btn--pill`, `nav__cta`, `langsw`, `themesw`). Відстані 10 px округлено до 12 px. `Navigation` лишається в Storybook, але шапка сайту йде за старою розміткою. Зображення: `src/assets/img/`.
 

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { LangToggle } from "./LangToggle";
 import logo from "@/assets/img/logo.png";
+import logoDark from "@/assets/img/logo-dark.webp";
 import { CONTACT_EMAIL, COPYRIGHT_YEAR, DEVELOPER_NAME } from "@/config";
 import { footer, header } from "@/i18n/strings";
 import { path } from "@/i18n/config";
@@ -17,7 +18,8 @@ export function Footer({ lang }: { lang: Lang }) {
       <div className="footer__grid">
         <div className="footer__brand">
           <Link href={path(lang)} className="footer__logo" aria-label="Talessa">
-            <Image src={logo} alt="Talessa" />
+            <Image src={logo} alt="Talessa" className="theme-light-only" />
+            <Image src={logoDark} alt="Talessa" className="theme-dark-only" />
           </Link>
           <p>{t.tagline}</p>
           <LangToggle lang={lang} label={h.switchTo} />

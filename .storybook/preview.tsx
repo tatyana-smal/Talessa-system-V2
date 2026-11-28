@@ -7,6 +7,22 @@ import { fontVariables } from "../src/app/fonts";
 // Змінні шрифтів (--font-lora, --font-inter) живуть на класах next/font,
 // тому обгортаємо і історії, і сторінки docs.
 const preview: Preview = {
+  // Перемикач теми в панелі інструментів Storybook
+  globalTypes: {
+    theme: {
+      description: "Тема",
+      toolbar: {
+        title: "Тема",
+        icon: "contrast",
+        items: [
+          { value: "light", title: "Світла" },
+          { value: "dark", title: "Темна" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { theme: "light" },
   parameters: {
     controls: {
       matchers: {
@@ -23,11 +39,14 @@ const preview: Preview = {
     },
   },
   decorators: [
-    (Story) => (
-      <div className={`${fontVariables} font-body`}>
-        <Story />
-      </div>
-    ),
+    (Story, context) => {
+      document.documentElement.dataset.themePreview = context.globals.theme;
+      return (
+        <div className={`${fontVariables} font-body`}>
+          <Story />
+        </div>
+      );
+    },
   ],
 };
 

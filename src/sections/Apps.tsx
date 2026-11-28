@@ -8,8 +8,12 @@ import appHealth from "@/assets/img/app-health.png";
 import appPlants from "@/assets/img/app-plants.png";
 import cardPhones from "@/assets/img/card-phones.png";
 import cardDevices from "@/assets/img/card-devices.png";
+import cardPhonesDark from "@/assets/img/card-phones-dark.webp";
+import cardDevicesDark from "@/assets/img/card-devices-dark.webp";
 import badgeUk from "@/assets/img/badge.png";
 import badgeEn from "@/assets/img/badge-en.webp";
+import badgeUkDark from "@/assets/img/badge-dark.webp";
+import badgeEnDark from "@/assets/img/badge-en-dark.webp";
 import { home } from "@/i18n/strings";
 import { path } from "@/i18n/config";
 import type { Lang } from "@/i18n/config";
@@ -17,13 +21,13 @@ import type { Lang } from "@/i18n/config";
 interface App {
   key: "yarn" | "health" | "plants";
   image: StaticImageData;
-  art: StaticImageData | null;
+  art: { light: StaticImageData; dark: StaticImageData } | null;
   href: string;
 }
 
 const apps: App[] = [
-  { key: "yarn", image: appYarn, art: cardPhones, href: "/my-yarn" },
-  { key: "health", image: appHealth, art: cardDevices, href: "/health" },
+  { key: "yarn", image: appYarn, art: { light: cardPhones, dark: cardPhonesDark }, href: "/my-yarn" },
+  { key: "health", image: appHealth, art: { light: cardDevices, dark: cardDevicesDark }, href: "/health" },
   { key: "plants", image: appPlants, art: null, href: "#apps" },
 ];
 
@@ -31,6 +35,7 @@ const apps: App[] = [
 export function Apps({ lang }: { lang: Lang }) {
   const t = home[lang];
   const badge = lang === "uk" ? badgeUk : badgeEn;
+  const badgeDark = lang === "uk" ? badgeUkDark : badgeEnDark;
 
   return (
     <div className="apps-block">
@@ -53,10 +58,20 @@ export function Apps({ lang }: { lang: Lang }) {
               <Image
                 src={badge}
                 alt={t.inDevelopment}
-                className={`card__badge card__badge--${lang}`}
+                className={`card__badge card__badge--${lang} theme-light-only`}
+              />
+              <Image
+                src={badgeDark}
+                alt={t.inDevelopment}
+                className={`card__badge card__badge--${lang} theme-dark-only`}
               />
               <h2>{t.apps[app.key]}</h2>
-              {app.art && <Image src={app.art} alt="" className="card__art" />}
+              {app.art && (
+                <>
+                  <Image src={app.art.light} alt="" className="card__art theme-light-only" />
+                  <Image src={app.art.dark} alt="" className="card__art theme-dark-only" />
+                </>
+              )}
             </Link>
           );
         })}
