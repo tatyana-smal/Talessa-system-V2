@@ -154,13 +154,12 @@ body {
 }
 
 /*
- * Темна тема (макет Figma «Dark»). Макет є лише для головної сторінки, тому цілком вона вмикається
- * там, де є обгортка .page; на інших сторінках темні тільки шапка й підвал.
+ * Темна тема (макет Figma «Dark»). Значення задаються на обгортках сторінок: головна (.page), технічні
+ * (.legal: політика, підтримка, «Написати мені»), а також шапка й підвал усюди. Сторінки застосунків
+ * лишаються світлими. Не на :root: Next тримає попередні сторінки в DOM прихованими, і :has() ловив би їх.
  * data-theme-preview використовує тільки Storybook.
  */
-:root[data-theme="dark"]:has(.page),
-:root[data-theme="dark"] .header,
-:root[data-theme="dark"] .footer,
+:root[data-theme="dark"] :is(.page, .legal, .header, .footer),
 :root[data-theme-preview="dark"] {
   color-scheme: only dark;
 
