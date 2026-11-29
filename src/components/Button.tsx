@@ -53,7 +53,7 @@ const variants: Record<ButtonVariant, string> = {
   primary: `${primaryLook} font-bold`,
   menu: menuLook,
   secondary:
-    "border border-ink bg-transparent text-ink shadow-button-secondary " +
+    "border-outline-button border-ink bg-transparent text-ink shadow-button-secondary " +
     "not-aria-disabled:not-aria-busy:not-active:hover:bg-canvas not-aria-disabled:not-aria-busy:not-active:hover:bg-fill-secondary-active " +
     "not-aria-disabled:not-aria-busy:not-active:focus-visible:bg-canvas not-aria-disabled:not-aria-busy:not-active:focus-visible:bg-fill-secondary-active " +
     "not-aria-disabled:active:bg-canvas not-aria-disabled:active:bg-fill-secondary-pressed not-aria-disabled:active:shadow-button-pressed " +

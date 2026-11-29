@@ -118,12 +118,14 @@
 
 /* Значення тіней кнопок для світлої теми */
 :root {
+  --stroke-button-secondary: 1px; /* обводка контурної кнопки */
   --elevation-primary: 0 3px 3px rgb(56 42 35 / 0.5), inset 0 6px 6px rgb(255 255 255 / 0.25);
   --elevation-secondary: 0 3px 6px rgb(56 42 35 / 0.35), inset 0 3px 6px rgb(255 255 255 / 0.2);
   --elevation-pressed: 8px 8px 8px rgb(25 19 16 / 0.5), inset 8px 8px 8px rgb(255 255 255 / 0.25);
 }
 
 /* Класи заливок станів кнопок: беруть градієнти з токенів вище */
+@utility border-outline-button { border-style: var(--tw-border-style); border-width: var(--stroke-button-secondary); }
 @utility bg-fill-primary { background-image: var(--gradient-fill-primary); }
 @utility bg-fill-primary-focus { background-image: var(--gradient-fill-primary-focus); }
 @utility bg-fill-primary-pressed { background-image: var(--gradient-fill-primary-pressed); }
@@ -171,8 +173,9 @@ body {
   --color-ink: #f9dcc2; /* Figma «Dark Color text» */
   --color-ink-muted: #baaa9e;
   --color-danger: #ffb4ab; /* запропоновано: у макеті стану помилки немає */
-  --color-button: #f9dcc2;
-  --color-pill: #f9dcc2;
+  --color-button: #e8cebe; /* Figma «Dark Color Button» */
+  --color-pill: #e8cebe;
+  --stroke-button-secondary: 2px;
   --color-button-label: #402510;
 
   --elevation-primary: 0 3px 3px rgb(252 241 234 / 0.5), inset 0 6px 6px rgb(64 37 16 / 0.25);
