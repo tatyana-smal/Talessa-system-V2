@@ -60,7 +60,7 @@ const variants: Record<ButtonVariant, string> = {
     "aria-busy:bg-canvas aria-busy:bg-fill-secondary-pressed aria-busy:shadow-button-pressed",
   arrow: `${primaryLook} h-12 w-24 px-0`,
   arrowMobile:
-    "h-6 w-20 border border-transparent bg-chip px-0 text-chip-ink shadow-button-arrow-small " +
+    "h-6 w-20 border border-transparent bg-pill px-0 text-chip-ink shadow-button-arrow-small " +
     "not-aria-disabled:not-aria-busy:not-active:hover:bg-fill-arrow-small-active " +
     "not-aria-disabled:not-aria-busy:not-active:focus-visible:bg-fill-arrow-small-active " +
     "not-aria-disabled:active:bg-fill-arrow-small-active not-aria-disabled:active:shadow-chip-pressed " +

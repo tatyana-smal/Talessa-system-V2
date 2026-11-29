@@ -37,6 +37,7 @@
   --color-chip: #fcf1ea; /* світла пігулка: перемикачі, стрілка мобільної (однакова в обох темах) */
   --color-chip-ink: #402510; /* темний знак на світлій пігулці */
   --color-frame: #402510; /* рамки карток і блоків */
+  --color-pill: #fcf1ea; /* заливка пігулки зі стрілкою на мобільній (у темній темі інша) */
 
   /* Заливки станів кнопок (Figma): градієнти лежать поверх кольору кнопки. Класи bg-fill-* нижче */
   --gradient-fill-primary: linear-gradient(179deg, rgb(71 43 25 / 0.2) 3.55%, rgb(56 32 15 / 0.2) 96.9%); /* default */
@@ -167,10 +168,11 @@ body {
   --color-surface: #44342b;
   --color-line: #5c4537;
   --color-accent: #f9dcc2;
-  --color-ink: #e7d9ce;
+  --color-ink: #f9dcc2; /* Figma «Dark Color text» */
   --color-ink-muted: #baaa9e;
   --color-danger: #ffb4ab; /* запропоновано: у макеті стану помилки немає */
-  --color-button: #e7d9ce;
+  --color-button: #f9dcc2;
+  --color-pill: #f9dcc2;
   --color-button-label: #402510;
 
   --elevation-primary: 0 3px 3px rgb(252 241 234 / 0.5), inset 0 6px 6px rgb(64 37 16 / 0.25);

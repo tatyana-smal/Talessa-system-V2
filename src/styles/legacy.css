@@ -695,7 +695,7 @@
 :root[data-theme="dark"] .page .feature { border-color: var(--color-frame); }
 :root[data-theme="dark"] .page .card--app h2,
 :root[data-theme="dark"] .page .feature h2,
-:root[data-theme="dark"] .page .feature p { color: var(--color-chip); }
+:root[data-theme="dark"] .page .feature p { color: var(--color-ink); }
 :root[data-theme="dark"] .page .feature__media--tint::after { background: color-mix(in srgb, var(--color-line) 30%, transparent); }
 :root[data-theme="dark"] .header .burger { background: var(--canvas); isolation: isolate; } /* в іконці є світлий квадрат-тло */
 :root[data-theme="dark"] .header .burger img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: lighten; }

@@ -21,7 +21,7 @@ const meta = {
 
 ### Варіанти і стани
 Усі стани взято з макета Figma «UI Kit», значення лежать у токенах (\`globals.css\`).
-- **Default.** \`primary\`: заливка \`ink\` з легким градієнтом \`bg-fill-primary\`, підпис \`canvas\` жирним (12,69:1), тінь \`shadow-button-primary\`. \`secondary\`: без заливки, межа й підпис \`ink\`, тінь \`shadow-button-secondary\`. \`arrow\`: як \`primary\`, 96×48. \`arrowMobile\`: заливка \`canvas\`, стрілка \`ink\`, тінь \`shadow-button-arrow-small\`.
+- **Default.** \`primary\`: заливка \`ink\` з легким градієнтом \`bg-fill-primary\`, підпис \`canvas\` жирним (12,69:1), тінь \`shadow-button-primary\`. \`secondary\`: без заливки, межа й підпис \`ink\`, тінь \`shadow-button-secondary\`. \`arrow\`: як \`primary\`, 96×48. \`arrowMobile\`: заливка \`pill\`, стрілка \`chip-ink\`, тінь \`shadow-button-arrow-small\`.
 - **Focus.** Фокус з клавіатури (Tab) і наведення: світліша заливка (\`bg-fill-primary-focus\`; у \`secondary\` градієнт від білого до \`tint\`; у \`arrowMobile\` \`bg-fill-arrow-small-active\`). Для фокусу з клавіатури додатково контур 2 px \`ink\` з відступом (12,69:1 на \`canvas\`).
 - **Pressed.** Натиснута кнопка: сірувата заливка (\`bg-fill-primary-pressed\`) і тінь \`shadow-button-pressed\` зі зсувом 8 px.
 - **Processed.** \`loading\`: вигляд як Pressed, але зі спінером.
