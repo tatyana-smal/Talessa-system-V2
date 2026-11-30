@@ -596,7 +596,8 @@
   .hero__content h1 { padding: 0 1.302cqw; font-size: 5.208cqw; }
   .hero__content p { padding: 0 1.302cqw; font-size: 2.604cqw; }
   .hero__actions { gap: 2.083cqw; padding: 0 8.333cqw 0 2.083cqw; }
-  .hero .btn { padding: 1.042cqw 2.083cqw; font-size: 2.083cqw; border-radius: 3.125cqw; }
+  /* висота як у макеті (37 з 768 px), росте й меншає разом із картинкою, щоб кнопки не виходили за її край */
+  .hero .btn { height: max(30px, 4.82cqw); padding: 0 2.083cqw; font-size: 2.083cqw; border-radius: 3.125cqw; }
 }
 
 /* ---------- Mobile (390) ---------- */
