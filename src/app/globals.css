@@ -118,7 +118,7 @@
 
 /* Значення тіней кнопок для світлої теми */
 :root {
-  --stroke-button-secondary: 1px; /* обводка контурної кнопки */
+  --stroke-button-secondary: 1px; /* обводка контурної кнопки: 1 px в обох темах, як у компонентах Figma */
   --elevation-primary: 0 3px 3px rgb(56 42 35 / 0.5), inset 0 6px 6px rgb(255 255 255 / 0.25);
   --elevation-secondary: 0 3px 6px rgb(56 42 35 / 0.35), inset 0 3px 6px rgb(255 255 255 / 0.2);
   --elevation-pressed: 8px 8px 8px rgb(25 19 16 / 0.5), inset 8px 8px 8px rgb(255 255 255 / 0.25);
@@ -257,7 +257,6 @@ body {
   --color-danger: #ffb4ab; /* запропоновано: у макеті стану помилки немає */
   --color-button: #e8cebe; /* Figma «Dark Color Button» */
   --color-pill: #e8cebe;
-  --stroke-button-secondary: 2px;
   --color-button-label: #402510;
 
   --elevation-primary: 0 3px 3px rgb(252 241 234 / 0.5), inset 0 6px 6px rgb(64 37 16 / 0.25);
