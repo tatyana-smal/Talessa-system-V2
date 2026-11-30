@@ -15,12 +15,12 @@ export const inter = Inter({
   style: ["normal", "italic"],
 });
 
-// Lora Regular і Italic: тільки сторінка «Про мене» (так у макеті). Окремий набір, щоб не змінити
+// Lora Regular, Italic і Bold Italic: тільки сторінка «Про мене» (так у макеті). Окремий набір, щоб не змінити
 // вигляд інших сторінок, де заголовки набрані Lora Medium.
 export const loraAbout = Lora({
   variable: "--font-lora-about",
   subsets: ["latin", "cyrillic"],
-  weight: "400",
+  weight: ["400", "700"], // 700 italic: акцентне слово в англійському hero
   style: ["normal", "italic"],
 });
 

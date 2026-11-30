@@ -20,7 +20,7 @@ export const header: Record<
     apps: 'Apps',
     design: 'Design',
     blog: 'Blog',
-    about: 'About me',
+    about: 'About Me',
     contact: 'Contact me',
     switchTo: 'Перемкнути на українську',
     language: 'Мова',
