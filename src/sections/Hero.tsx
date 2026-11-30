@@ -56,7 +56,7 @@ export function Hero({ lang }: { lang: Lang }) {
             <span className="only-compact">{t.exploreAppsShort}</span>
           </ButtonLink>
           <ButtonLink
-            href={path(lang, "#about")}
+            href={path(lang, "/about")}
             variant="secondary"
             size="lg"
             className="btn btn--outline"

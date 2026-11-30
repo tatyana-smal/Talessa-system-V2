@@ -673,8 +673,8 @@
 /* ---------- Темна тема головної (макет Figma «Dark») ---------- */
 /* картинки, у яких є окрема темна версія */
 .theme-dark-only { display: none !important; }
-:root[data-theme="dark"] :is(.page, .header, .footer) .theme-dark-only { display: block !important; }
-:root[data-theme="dark"] :is(.page, .header, .footer) .theme-light-only { display: none !important; }
+:root[data-theme="dark"] :is(.page, .about, .header, .footer) .theme-dark-only { display: block !important; }
+:root[data-theme="dark"] :is(.page, .about, .header, .footer) .theme-light-only { display: none !important; }
 
 /* короткі змінні старого сайту перераховуємо там же, де темні токени */
 :root[data-theme="dark"] :is(.page, .legal, .header, .footer) {

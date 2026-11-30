@@ -38,7 +38,7 @@ export function Header({ lang }: { lang: Lang }) {
     { href: path(lang, "#apps"), label: t.apps },
     { href: path(lang, "#design"), label: t.design },
     { href: path(lang, "#blog"), label: t.blog },
-    { href: path(lang, "#about"), label: t.about },
+    { href: path(lang, "/about"), label: t.about },
   ];
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);

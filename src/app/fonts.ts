@@ -15,6 +15,15 @@ export const inter = Inter({
   style: ["normal", "italic"],
 });
 
+// Lora Regular і Italic: тільки сторінка «Про мене» (так у макеті). Окремий набір, щоб не змінити
+// вигляд інших сторінок, де заголовки набрані Lora Medium.
+export const loraAbout = Lora({
+  variable: "--font-lora-about",
+  subsets: ["latin", "cyrillic"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
 // Playfair: великі заголовки сторінок застосунків (кейсів).
 export const playfair = Playfair({
   variable: "--font-playfair",
