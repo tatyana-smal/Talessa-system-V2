@@ -159,6 +159,21 @@
   aspect-ratio: var(--ratio-hero-desktop);
 }
 
+/* Animated layer (HeroAnimation, desktop only): lies exactly over the still picture.
+   Once it is ready the picture is hidden, so moving leaves leave no still copy behind. */
+.hero__anim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio-hero-desktop);
+  visibility: hidden;
+  pointer-events: none;
+}
+.hero__anim--ready { visibility: visible; }
+.hero:has(.hero__anim--ready) .hero__full { visibility: hidden; }
+
 /* Desktop: the hero is one scalable "canvas". Every size is a share of its width
    (1cqw = 1% of the hero width), so image and text scale together, as at 1440px in Figma. */
 @media (min-width: 1101px) {

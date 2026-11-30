@@ -10,8 +10,9 @@ import heroMobileDark from "@/assets/img/hero-full-mobile-dark.webp";
 import { home } from "@/i18n/strings";
 import { path } from "@/i18n/config";
 import type { Lang } from "@/i18n/config";
+import { HeroAnimation } from "./hero/HeroAnimation";
 
-/** Hero зі старого проєкту: одна картина на розмір екрана, текст поверх, розміри в cqw. */
+/** Hero зі старого проєкту: одна картина на розмір екрана, текст поверх, розміри в cqw. На десктопі картина оживає. */
 export function Hero({ lang }: { lang: Lang }) {
   const t = home[lang];
   // Картинки обох тем ліниві: прихована темою не завантажується
@@ -40,6 +41,7 @@ export function Hero({ lang }: { lang: Lang }) {
           <img {...p.img} srcSet={p.desktop} alt="" className="hero__full" />
         </picture>
       ))}
+      <HeroAnimation pauseLabel={t.heroPause} playLabel={t.heroPlay} />
       <div className="hero__content">
         <h1>
           {t.heroTitle.map((line, i) => (

@@ -1,0 +1,147 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import pictureLight from "@/assets/img/hero-anim/picture.webp";
+import pictureDark from "@/assets/img/hero-anim/picture-dark.webp";
+import wallLight from "@/assets/img/hero-anim/wall.webp";
+import wallDark from "@/assets/img/hero-anim/wall-dark.webp";
+import mask from "@/assets/img/hero-anim/mask.webp";
+import { useReducedMotion } from "../about/useReducedMotion";
+import { createHeroScene, type HeroScene, type HeroTheme } from "./heroScene";
+
+const SOURCES = {
+  light: { picture: pictureLight.src, wall: wallLight.src, mask: mask.src },
+  dark: { picture: pictureDark.src, wall: wallDark.src, mask: mask.src },
+};
+
+/** Анімація лише на десктопній розмітці hero; на планшеті й телефоні картинка нерухома. */
+const DESKTOP = "(min-width: 1101px)";
+/** За скільки секунд рух плавно набирає силу після старту. */
+const RAMP = 1.5;
+
+function useDesktop() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia(DESKTOP);
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(DESKTOP).matches,
+    () => false,
+  );
+}
+
+const currentTheme = (): HeroTheme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+
+export interface HeroAnimationProps {
+  pauseLabel: string;
+  playLabel: string;
+}
+
+/**
+ * Живий шар поверх нерухомої картинки hero: кіт дихає, над чашкою пара, листя й тіні ледь рухаються.
+ * Поки шар не готовий (або браузер не дає WebGL), видно звичайну картинку.
+ * Для відвідувачів, які просять менше руху, анімація не стартує сама; кнопка в куті зупиняє й запускає її.
+ */
+export function HeroAnimation({ pauseLabel, playLabel }: HeroAnimationProps) {
+  const desktop = useDesktop();
+  const reduced = useReducedMotion();
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const playing = choice ?? !reduced;
+
+  if (!desktop) return null;
+  return (
+    <>
+      <HeroCanvas playing={playing} />
+      <button
+        type="button"
+        className="absolute right-4 bottom-4 z-10 grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-canvas text-caption text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        aria-label={playing ? pauseLabel : playLabel}
+        title={playing ? pauseLabel : playLabel}
+        onClick={() => setChoice(!playing)}
+      >
+        <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span>
+      </button>
+    </>
+  );
+}
+
+function HeroCanvas({ playing }: { playing: boolean }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<HeroScene | null>(null);
+  const time = useRef(0);
+  const [ready, setReady] = useState<HeroTheme | null>(null);
+  const [theme, setTheme] = useState<HeroTheme | null>(null);
+  // текстури завантажуються лише тоді, коли анімацію справді запускали
+  const [started, setStarted] = useState(playing);
+  if (playing && !started) setStarted(true);
+
+  useEffect(() => {
+    const read = () => setTheme(currentTheme());
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas || !theme || !started) return;
+    scene.current ??= createHeroScene(canvas);
+    let cancelled = false;
+    scene.current?.load(theme, SOURCES[theme]).then(
+      () => {
+        if (!cancelled) setReady(theme);
+      },
+      () => {
+        /* текстури не завантажились: лишається нерухома картинка */
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [theme, started]);
+
+  const visible = ready !== null && ready === theme;
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas || !visible || !theme) return;
+    let frame = 0;
+    let last: number | null = null;
+    let onScreen = true;
+    const draw = () => scene.current?.draw(theme, time.current, Math.min(1, time.current / RAMP));
+    const tick = (now: number) => {
+      if (last !== null) time.current += Math.min(0.05, (now - last) / 1000);
+      last = now;
+      draw();
+      frame = requestAnimationFrame(tick);
+    };
+    const update = () => {
+      cancelAnimationFrame(frame);
+      last = null;
+      if (playing && onScreen) frame = requestAnimationFrame(tick);
+    };
+    draw();
+    update();
+    // поза екраном нічого не малюємо
+    const onView = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      update();
+    });
+    onView.observe(canvas);
+    const onResize = new ResizeObserver(draw);
+    onResize.observe(canvas);
+    // браузер може відібрати WebGL: повертаємось до нерухомої картинки
+    const onLost = () => setReady(null);
+    canvas.addEventListener("webglcontextlost", onLost);
+    return () => {
+      cancelAnimationFrame(frame);
+      onView.disconnect();
+      onResize.disconnect();
+      canvas.removeEventListener("webglcontextlost", onLost);
+    };
+  }, [visible, theme, playing]);
+
+  return <canvas ref={ref} className={`hero__anim${visible ? " hero__anim--ready" : ""}`} aria-hidden="true" />;
+}

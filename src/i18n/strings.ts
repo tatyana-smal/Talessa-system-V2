@@ -76,6 +76,8 @@ export const home: Record<
   {
     heroTitle: string[]
     heroText: string
+    heroPause: string
+    heroPlay: string
     exploreApps: string
     exploreAppsShort: string
     about: string
@@ -92,6 +94,8 @@ export const home: Record<
     heroTitle: ['Застосунки,', 'що турбуються про те, що для нас важливе'],
     heroText:
       'Люблю перетворювати ідеї на щось корисне і цікаве: створюю власні застосунки, проєктую інтерфейси та ділюся тим, чим живу, що мене захоплює і надихає',
+    heroPause: 'Зупинити анімацію',
+    heroPlay: 'Увімкнути анімацію',
     exploreApps: 'Переглянути застосунки',
     exploreAppsShort: 'Застосунки',
     about: 'Про мене',
@@ -111,6 +115,8 @@ export const home: Record<
     heroTitle: ['Apps that care about what matters to us'],
     heroText:
       'I love turning ideas into something useful and inspiring. I create my own apps, design user interfaces, and share the things I’m passionate about, what I love, and what inspires me',
+    heroPause: 'Pause the animation',
+    heroPlay: 'Play the animation',
     exploreApps: 'Explore Apps',
     exploreAppsShort: 'Apps',
     about: 'About me',
