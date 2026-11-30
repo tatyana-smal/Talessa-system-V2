@@ -30,6 +30,14 @@
   .about .nav .nav__cta { padding: 17px 28px; font-weight: 500; }
 }
 @media (min-width: 1101px) { .about .header { min-height: 116px; } }
+/* Тут відео починається одразу під шапкою, без прозорої смуги, як у картинки на головній */
+@media (max-width: 1100px) { .about .header { margin-bottom: 0; } }
+/* планшет: шапка вміщує логотип (90 px), кнопка тієї ж висоти, що й перемикачі */
+@media (min-width: 601px) and (max-width: 1100px) {
+  .about .header { box-sizing: border-box; min-height: 90px; padding-block: 0; }
+  .about .logo { top: 50%; translate: 0 -50%; }
+  .about .nav .nav__cta { height: 36px; padding-block: 0; padding-inline: clamp(6px, 1.2vw, 12px); }
+}
 .about .langsw__opt--active { color: var(--color-button-label); }
 .about .themesw__knob { color: var(--color-about-knob); }
 
@@ -68,8 +76,8 @@
 .about-hero h1 span,
 .about-hero h1 em { display: block; }
 .about-hero h1 em { font-style: italic; }
-/* в англійському макеті акцентне слово жирним курсивом */
-.about-hero h1 em:lang(en) { font-weight: 700; }
+/* в англійському макеті акцентне слово напівжирним курсивом */
+.about-hero h1 em:lang(en) { font-weight: 600; }
 .about-hero .about-hero__content p { width: 27.8cqw; margin-top: 0.7cqw; font-size: 1.667cqw; line-height: 1.6; }
 .about .about-hero .about-button {
   margin-top: 1.4cqw;
