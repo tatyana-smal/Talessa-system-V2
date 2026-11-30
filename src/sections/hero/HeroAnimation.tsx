@@ -6,28 +6,46 @@ import pictureDark from "@/assets/img/hero-anim/picture-dark.webp";
 import wallLight from "@/assets/img/hero-anim/wall.webp";
 import wallDark from "@/assets/img/hero-anim/wall-dark.webp";
 import mask from "@/assets/img/hero-anim/mask.webp";
+import tabletLight from "@/assets/img/hero-full-tablet.webp";
+import tabletDark from "@/assets/img/hero-full-tablet-dark.webp";
+import mobileLight from "@/assets/img/hero-full-mobile.webp";
+import mobileDark from "@/assets/img/hero-full-mobile-dark.webp";
 import { useReducedMotion } from "../about/useReducedMotion";
-import { createHeroScene, type HeroScene, type HeroTheme } from "./heroScene";
+import { createHeroScene, type HeroLayout, type HeroScene, type HeroSources, type HeroTheme } from "./heroScene";
 
-const SOURCES = {
-  light: { picture: pictureLight.src, wall: wallLight.src, mask: mask.src },
-  dark: { picture: pictureDark.src, wall: wallDark.src, mask: mask.src },
+const SOURCES: Record<HeroLayout, Record<HeroTheme, HeroSources>> = {
+  desktop: {
+    light: { picture: pictureLight.src, wall: wallLight.src, mask: mask.src },
+    dark: { picture: pictureDark.src, wall: wallDark.src, mask: mask.src },
+  },
+  tablet: {
+    light: { picture: tabletLight.src, mask: mask.src },
+    dark: { picture: tabletDark.src, mask: mask.src },
+  },
+  mobile: {
+    light: { picture: mobileLight.src, mask: mask.src },
+    dark: { picture: mobileDark.src, mask: mask.src },
+  },
 };
 
-/** Анімація лише на десктопній розмітці hero; на планшеті й телефоні картинка нерухома. */
-const DESKTOP = "(min-width: 1101px)";
+/** Ті самі межі, за якими `Hero` бере картинку телефону, планшета чи десктопа. */
+const QUERIES = ["(max-width: 600px)", "(max-width: 1100px)"];
 /** За скільки секунд рух плавно набирає силу після старту. */
 const RAMP = 1.5;
 
-function useDesktop() {
-  return useSyncExternalStore(
+/** Яка розмітка hero зараз на екрані; на сервері ще невідомо. */
+function useLayout() {
+  return useSyncExternalStore<HeroLayout | null>(
     (onChange) => {
-      const query = window.matchMedia(DESKTOP);
-      query.addEventListener("change", onChange);
-      return () => query.removeEventListener("change", onChange);
+      const queries = QUERIES.map((query) => window.matchMedia(query));
+      queries.forEach((query) => query.addEventListener("change", onChange));
+      return () => queries.forEach((query) => query.removeEventListener("change", onChange));
     },
-    () => window.matchMedia(DESKTOP).matches,
-    () => false,
+    () => {
+      if (window.matchMedia(QUERIES[0]).matches) return "mobile";
+      return window.matchMedia(QUERIES[1]).matches ? "tablet" : "desktop";
+    },
+    () => null,
   );
 }
 
@@ -44,15 +62,16 @@ export interface HeroAnimationProps {
  * Для відвідувачів, які просять менше руху, анімація не стартує сама; кнопка в куті зупиняє й запускає її.
  */
 export function HeroAnimation({ pauseLabel, playLabel }: HeroAnimationProps) {
-  const desktop = useDesktop();
+  const layout = useLayout();
   const reduced = useReducedMotion();
   const [choice, setChoice] = useState<boolean | null>(null);
   const playing = choice ?? !reduced;
 
-  if (!desktop) return null;
+  if (!layout) return null;
   return (
     <>
-      <HeroCanvas playing={playing} />
+      {/* інша розмітка — інший canvas: у кожного свої шейдер і текстури */}
+      <HeroCanvas key={layout} layout={layout} playing={playing} />
       <button
         type="button"
         className="absolute right-4 bottom-4 z-10 grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-canvas text-caption text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
@@ -66,7 +85,7 @@ export function HeroAnimation({ pauseLabel, playLabel }: HeroAnimationProps) {
   );
 }
 
-function HeroCanvas({ playing }: { playing: boolean }) {
+function HeroCanvas({ layout, playing }: { layout: HeroLayout; playing: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const scene = useRef<HeroScene | null>(null);
   const time = useRef(0);
@@ -87,9 +106,9 @@ function HeroCanvas({ playing }: { playing: boolean }) {
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas || !theme || !started) return;
-    scene.current ??= createHeroScene(canvas);
+    scene.current ??= createHeroScene(canvas, layout);
     let cancelled = false;
-    scene.current?.load(theme, SOURCES[theme]).then(
+    scene.current?.load(theme, SOURCES[layout][theme]).then(
       () => {
         if (!cancelled) setReady(theme);
       },
@@ -100,7 +119,7 @@ function HeroCanvas({ playing }: { playing: boolean }) {
     return () => {
       cancelled = true;
     };
-  }, [theme, started]);
+  }, [theme, started, layout]);
 
   const visible = ready !== null && ready === theme;
 
