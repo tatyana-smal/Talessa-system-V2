@@ -159,7 +159,7 @@
   aspect-ratio: var(--ratio-hero-desktop);
 }
 
-/* Animated layer (HeroAnimation, desktop only): lies exactly over the still picture.
+/* Animated layer (HeroAnimation): lies exactly over the still picture.
    Once it is ready the picture is hidden, so moving leaves leave no still copy behind. */
 .hero__anim {
   position: absolute;
@@ -413,6 +413,7 @@
   padding: 48px var(--space-4) var(--space-4);
 }
 .legal__main h1 { font-size: var(--fs-display); line-height: var(--lh-display); }
+.legal__crumbs { margin-bottom: var(--space-4); }
 .legal__updated { margin-top: var(--space-1); font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--text-muted); }
 .legal__intro { margin-top: var(--space-4); font-size: var(--fs-body); line-height: var(--lh-body); }
 .legal__main a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
@@ -584,7 +585,8 @@
   .features { padding: 0 var(--space-1); }
 
   .hero { container-type: inline-size; }
-  .hero__full { aspect-ratio: var(--ratio-hero-tablet); }
+  .hero__full,
+  .hero__anim { aspect-ratio: var(--ratio-hero-tablet); }
   .hero__content {
     top: 3.906cqw;
     width: 60.03cqw;
@@ -632,7 +634,8 @@
 
   /* Mobile: one scalable image (780x1234) + text sized in cqw (1cqw = 1% of the 390px frame) */
   .hero { container-type: inline-size; margin-top: var(--space-3); }
-  .hero__full { aspect-ratio: var(--ratio-hero-mobile); }
+  .hero__full,
+  .hero__anim { aspect-ratio: var(--ratio-hero-mobile); }
   .hero__content {
     top: 2.821cqw;
     width: 100%;

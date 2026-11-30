@@ -17,6 +17,7 @@ const meta = {
 - \`size\`: \`md\` (за замовчуванням) або \`lg\`. Для стрілок не діє.
 - \`disabled\`: недоступне посилання (\`aria-disabled\`), перехід не відбувається, лишається у фокусі.
 - \`loading\`: стан «у процесі» (спінер, \`aria-busy\`), перехід не відбувається.
+- \`current\`: посилання на поточну сторінку: постійно виглядає як Focus і має \`aria-current="page"\` (так підсвічується пункт у шапці).
 - \`children\`: підпис або підпис з іконкою. Для кнопки лише з іконкою додай \`aria-label\`.
 
 ### Варіанти і стани
@@ -43,6 +44,7 @@ import { ButtonLink } from "@/components/ButtonLink";
     size: { control: "select", options: ["md", "lg"] },
     disabled: { control: "boolean" },
     loading: { control: "boolean" },
+    current: { control: "boolean" },
   },
   args: {
     href: "/#apps",
@@ -51,6 +53,7 @@ import { ButtonLink } from "@/components/ButtonLink";
     size: "md",
     disabled: false,
     loading: false,
+    current: false,
   },
 } satisfies Meta<typeof ButtonLink>;
 

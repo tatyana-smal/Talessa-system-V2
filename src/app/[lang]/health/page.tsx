@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CaseImage, Lines } from "@/sections/CasePieces";
+import { Crumbs } from "@/sections/Crumbs";
 import { Footer } from "@/sections/Footer";
 import { Header } from "@/sections/Header";
-import { hasLocale } from "@/i18n/config";
+import { hasLocale, path } from "@/i18n/config";
+import { footer, header } from "@/i18n/strings";
 import { health } from "@/i18n/healthStrings";
 import heroPhoto from "@/assets/img/app-health.png";
 import hero from "@/assets/img/health/hero.webp";
@@ -32,6 +34,14 @@ export default async function HealthPage({ params }: PageProps<"/[lang]/health">
       <div className="yarn yarn--health">
           <Header lang={lang} />
         <div className="yarn-wrap">
+          <Crumbs
+            lang={lang}
+            trail={[
+              { label: header[lang].apps, href: path(lang, "#apps") },
+              { label: footer[lang].appsLinks.health },
+            ]}
+            className="yarn-crumbs"
+          />
           <section className="yarn-hero yarn-hero--health">
             <Image
               className="yarn-hero__bg"

@@ -2,7 +2,7 @@ import type { Lang } from './config'
 
 export const header: Record<
   Lang,
-  { apps: string; design: string; blog: string; about: string; contact: string; switchTo: string; language: string; theme: string; menu: string; close: string }
+  { apps: string; design: string; blog: string; about: string; contact: string; switchTo: string; language: string; theme: string; menu: string; close: string; home: string; breadcrumbs: string }
 > = {
   uk: {
     apps: 'Застосунки',
@@ -15,6 +15,8 @@ export const header: Record<
     theme: 'Light / dark theme',
     menu: 'Меню',
     close: 'Закрити',
+    home: 'Головна',
+    breadcrumbs: 'Шлях по сайту',
   },
   en: {
     apps: 'Apps',
@@ -27,6 +29,8 @@ export const header: Record<
     theme: 'Світла / темна тема',
     menu: 'Menu',
     close: 'Close',
+    home: 'Home',
+    breadcrumbs: 'Breadcrumbs',
   },
 }
 

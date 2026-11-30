@@ -38,6 +38,8 @@
   width: min(calc(100% - 2 * clamp(16px, calc(23.03vw - 122.2px), 320px)), 1280px);
   margin-inline: auto;
 }
+.yarn-crumbs { padding-block: var(--space-2); }
+
 /* ---- Hero ---- */
 .yarn-hero {
   position: relative;

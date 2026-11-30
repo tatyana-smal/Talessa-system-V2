@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ButtonLink } from "@/components/ButtonLink";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
@@ -34,6 +35,8 @@ export function SendIcon() {
 /** Шапка зі старого проєкту: логотип, меню, перемикачі мови й теми, кнопка «Написати мені», бургер. */
 export function Header({ lang }: { lang: Lang }) {
   const t = header[lang];
+  const pathname = usePathname();
+  const contactHref = path(lang, "/contact");
   const links = [
     { href: path(lang, "#apps"), label: t.apps },
     { href: path(lang, "#design"), label: t.design },
@@ -71,7 +74,13 @@ export function Header({ lang }: { lang: Lang }) {
       </Link>
       <nav ref={navRef} className={`nav ${open ? "nav--open" : ""}`}>
         {links.map((link) => (
-          <ButtonLink key={link.href} href={link.href} variant="menu" onClick={() => setOpen(false)}>
+          <ButtonLink
+            key={link.href}
+            href={link.href}
+            variant="menu"
+            current={pathname === link.href}
+            onClick={() => setOpen(false)}
+          >
             {link.label}
           </ButtonLink>
         ))}
@@ -79,7 +88,12 @@ export function Header({ lang }: { lang: Lang }) {
           <LanguageSwitcher lang={lang} label={t.language} />
           <ThemeSwitch label={t.theme} />
         </div>
-        <ButtonLink href={path(lang, "/contact")} size="lg" className="btn btn--pill nav__cta">
+        <ButtonLink
+          href={contactHref}
+          size="lg"
+          current={pathname === contactHref}
+          className="btn btn--pill nav__cta"
+        >
           {t.contact}
           <SendIcon />
         </ButtonLink>

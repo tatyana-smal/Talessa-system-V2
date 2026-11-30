@@ -1,5 +1,6 @@
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { Crumbs } from "./Crumbs";
 import { Rich } from "@/components/Rich";
 import { LEGAL_UPDATED } from "@/config";
 import type { LegalDoc } from "@/i18n/legalStrings";
@@ -19,6 +20,7 @@ export function LegalPage({
     <div className="legal">
       <Header lang={lang} />
       <main className="legal__main">
+        <Crumbs lang={lang} trail={[{ label: doc.title }]} className="legal__crumbs" />
         <h1>{doc.title}</h1>
         <p className="legal__updated">
           {doc.updatedLabel}: {LEGAL_UPDATED[lang]}

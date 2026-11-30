@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image, { getImageProps } from "next/image";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ButtonLink";
+import { Crumbs } from "@/sections/Crumbs";
 import { Footer } from "@/sections/Footer";
 import { Header } from "@/sections/Header";
 import { CodeSplit } from "@/sections/about/CodeSplit";
@@ -38,6 +39,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       <main>
         <section className="about-hero">
           <HeroVideo poster={posterUrl} pauseLabel={t.pauseVideo} playLabel={t.playVideo} />
+          <Crumbs lang={lang} trail={[{ label: t.title }]} className="about-hero__crumbs" />
           <div className="about-hero__content">
             <h1>
               {t.heroTitle.map((line) => (
