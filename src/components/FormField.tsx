@@ -44,6 +44,24 @@ const control =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink " +
   "disabled:cursor-not-allowed disabled:border-line disabled:text-ink-muted";
 
+/** Стрілка випадного списку: 24 px, відступ 24 px від правого краю поля. */
+function ChevronIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="pointer-events-none absolute right-6 top-1/2 size-6 -translate-y-1/2 text-ink"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
 function ErrorIcon() {
   return (
     <svg
@@ -102,13 +120,20 @@ export function FormField({
         {label}
       </label>
       {options ? (
-        <select {...common} {...(props as SelectHTMLAttributes<HTMLSelectElement>)}>
-          {options.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+        <div className="relative">
+          <select
+            {...common}
+            className={`${common.className} appearance-none pr-12!`}
+            {...(props as SelectHTMLAttributes<HTMLSelectElement>)}
+          >
+            {options.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+          <ChevronIcon />
+        </div>
       ) : multiline ? (
         <textarea
           {...common}
