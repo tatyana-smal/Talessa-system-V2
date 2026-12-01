@@ -7,7 +7,7 @@ export interface ContactValues {
 }
 
 export interface ContactState {
-  status: "idle" | "error" | "success";
+  status: "idle" | "error" | "failed" | "success";
   /** Введене користувачем: повертається назад, щоб React не стер поля після action. */
   values: ContactValues;
   errors: { email?: string; message?: string; consent?: string };

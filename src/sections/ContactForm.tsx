@@ -15,7 +15,7 @@ import { initialContactState } from "@/app/[lang]/contact/contactState";
  * Форма «Написати мені». Перевірки робить серверна функція sendContact (noValidate, без required).
  * Вона повертає введені значення разом з помилками: React 19 після action скидає некеровані поля,
  * тому значення підставляються назад через defaultValue.
- * Лист поки не надсилається: функція лише перевіряє поля й повертає успіх.
+ * Після перевірки функція надсилає лист через Resend; при збої форма лишається з введеним і показує t.failure.
  */
 const ID = {
   name: "contact-name",
@@ -59,6 +59,12 @@ export function ContactForm({ lang }: { lang: Lang }) {
       {!done && (
         <form action={formAction} noValidate className="contact">
           <input type="hidden" name="lang" value={lang} />
+
+          {state.status === "failed" && (
+            <p role="alert" className="rounded-card border border-danger p-4 text-danger">
+              {t.failure}
+            </p>
+          )}
 
           {failed && (
             <section

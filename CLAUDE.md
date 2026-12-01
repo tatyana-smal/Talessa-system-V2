@@ -52,9 +52,15 @@ Hero головної анімований на всіх ширинах: `src/se
 
 - Адреси з префіксом мови: `/uk/...` і `/en/...` (`src/app/[lang]/`). `src/proxy.ts` перенаправляє адреси без мови за cookie `NEXT_LOCALE` або мовою браузера, інакше українська.
 - Тексти лежать у `src/i18n/*Strings.ts` за мовами; посилання в сторінках будуємо через `path(lang, "/...")`. Перемикач мови зберігає вибір у cookie.
-- Форма «Написати мені»: змінна `NEXT_PUBLIC_WEB3FORMS_KEY` у Vercel (Settings, Environment Variables). Без неї форма відкриває поштовий застосунок.
 
 Після додавання нового файлу з компонентом перезапусти Storybook (`npm run storybook`), інакше його класи Tailwind можуть не підхопитись.
+
+## Форма заявки
+
+- Сторінка `/contact`, блок форми `src/sections/ContactForm.tsx`, тексти за мовами `src/i18n/contactStrings.ts` (дослівно з таблиці «Тексти форми зворотного зв'язку»).
+- Серверна функція (Server Action) `src/app/[lang]/contact/actions.ts`: перевіряє поля, відсікає ботів (honeypot) і надсилає лист через Resend (`resend.emails.send()`, клієнт створюється всередині функції). Лист іде на tatyana.smal@gmail.com, `replyTo` — пошта відвідувача. Будь-який збій (немає ключа, виняток, error від Resend) іде в `console.error` без ключа, форма лишається з введеним і показує текст збою.
+- Ключ лежить у змінній `RESEND_API_KEY`: у `.env.local` для dev і в Vercel (Settings, Environment Variables). Після зміни `.env.local` перезапускай `npm run dev`.
+- Файли `.env*` не читаємо й не відкриваємо, ключ у код не записуємо (`.env*` у `.gitignore`).
 
 ## Правила
 
