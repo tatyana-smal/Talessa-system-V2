@@ -251,12 +251,12 @@ body {
   --color-canvas: #2b211c;
   --color-surface: #44342b;
   --color-line: #5c4537;
-  --color-accent: #f9dcc2;
-  --color-ink: #f9dcc2; /* Figma «Dark Color text» */
+  --color-accent: #efdba9;
+  --color-ink: #efdba9; /* Figma «Dark Color text2» */
   --color-ink-muted: #baaa9e;
   --color-danger: #ffb4ab; /* запропоновано: у макеті стану помилки немає */
-  --color-button: #e8cebe; /* Figma «Dark Color Button» */
-  --color-pill: #e8cebe;
+  --color-button: #efdba9; /* кнопки того самого кольору, що й текст */
+  --color-pill: #efdba9;
   --color-button-label: #402510;
 
   --elevation-primary: 0 3px 3px rgb(252 241 234 / 0.5), inset 0 6px 6px rgb(64 37 16 / 0.25);
