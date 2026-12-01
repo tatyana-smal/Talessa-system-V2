@@ -29,13 +29,13 @@
 Лежать у `src/components/`, історія й docs у `<Компонент>.stories.tsx` поруч. Одна історія на компонент з Controls.
 
 - `Button` (`src/components/Button.tsx`): `variant` primary/secondary, `size` md/lg, `disabled` (через `aria-disabled`, кнопка лишається у фокусі) і `disabledReason` (пояснення під кнопкою).
-- `FormField` (`src/components/FormField.tsx`): текстове поле з підписом над ним; `label`, `error`, `errorText`, `disabled`, значення через `defaultValue`/`value`.
+- `FormField` (`src/components/FormField.tsx`): поле з підписом над ним: однорядкове, багаторядкове (`multiline`, `rows`) або випадний список (`options`); `label`, `error`, `errorText`, `hint` (підказка під полем, замість неї при помилці йде текст помилки), `errorPrefix` (прихований префікс помилки для екранних читачів, «Помилка:»; в англійській версії передавати «Error:»), `id` (для посилань зі зведення помилок), `autoComplete`, `disabled`, значення через `defaultValue`/`value`.
 - `Navigation` (`src/components/Navigation.tsx`): меню сайту; `items`, `activeHref`, `bar` (завжди видно: перемикачі мови й теми), `action` (кнопка «Написати мені»); до 1024 px згортається в іконку-бургер, відкрите меню лежить поверх контенту, закривається Escape.
 
 - `ButtonLink` (`src/components/ButtonLink.tsx`): посилання у вигляді кнопки, ті самі `variant` і `size`; `current` дає вигляд Focus і `aria-current="page"` (шапка так підсвічує поточну сторінку).
 - `Breadcrumbs` (`src/components/Breadcrumbs.tsx`): шлях по сайту, `items` і `label`. На сторінках беремо `src/sections/Crumbs.tsx` (сам додає «Головну»); крихти стоять на кожній сторінці, крім головної.
 
-- `LanguageSwitcher`, `ThemeSwitch` (ставить `data-theme` і вмикає темну тему), `CheckboxField`; `FormField` вміє `multiline` і `options` (випадний список).
+- `LanguageSwitcher`, `ThemeSwitch` (ставить `data-theme` і вмикає темну тему), `CheckboxField`.
 - Стани кнопок і перемикачів (default, focus, pressed, processed, disabled) узято з Figma «UI Kit», світлі й темні. Стани полів форми ще тимчасові.
 
 Блоки сторінок (шапка, hero, картки застосунків, дизайн і блог, підвал, форма, юридичні сторінки) лежать у `src/sections/`. Розмітка й розміри перенесені зі старого проєкту як є: `src/styles/legacy.css` (старий App.css; кольори, шрифти, радіуси й тіні з токенів). Кнопки, перемикачі мови й теми, стрілки й поля форми — компоненти зі Storybook у стані default; `legacy.css` лише задає їм розміри в контексті (через класи-маркери `btn`, `btn--pill`, `nav__cta`, `langsw`, `themesw`). Відстані 10 px округлено до 12 px. `Navigation` лишається в Storybook, але шапка сайту йде за старою розміткою. Зображення: `src/assets/img/`.

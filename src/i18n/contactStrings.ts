@@ -1,5 +1,6 @@
 import type { Lang } from './config'
 
+/* Тексти форми взято дослівно з таблиці «Тексти форми зворотного зв'язку». */
 export interface ContactTexts {
   title: string
   intro: string
@@ -8,28 +9,33 @@ export interface ContactTexts {
   topic: string
   topics: { value: string; label: string }[]
   message: string
-  messagePlaceholder: string
-  consent: string
+  messageHint: string
   submit: string
   sending: string
-  success: string
-  successMailto: string
-  error: string
-  invalidEmail: string
-  tooShort: string
+  afterSubmit: string
+  summaryTitle: string
+  errorPrefix: string
+  emailEmpty: string
+  emailInvalid: string
+  messageEmpty: string
+  messageTooLong: string
+  consent: string
   needConsent: string
+  success: string
+  failure: string
+  trapLabel: string
   or: string
 }
 
-/* **bold** and [links](url) work in consent / error texts (rendered by <Rich>) */
 export const contact: Record<Lang, ContactTexts> = {
   uk: {
     title: 'Написати мені',
     intro: 'Маєте питання, ідею чи хочете співпрацювати? Залиште повідомлення, і я відповім на вашу пошту.',
-    name: 'Ваше імʼя',
-    email: 'Email для відповіді',
-    topic: 'Тема',
+    name: "Ім'я (необов'язково)",
+    email: 'Пошта',
+    topic: "Тема (необов'язково)",
     topics: [
+      { value: '', label: '' },
       { value: 'Питання про застосунок', label: 'Питання про застосунок' },
       { value: 'Повідомлення про помилку', label: 'Повідомлення про помилку' },
       { value: 'Ідея або пропозиція', label: 'Ідея або пропозиція' },
@@ -37,44 +43,57 @@ export const contact: Record<Lang, ContactTexts> = {
       { value: 'Інше', label: 'Інше' },
     ],
     message: 'Повідомлення',
-    messagePlaceholder: 'Розкажіть, у чому питання. Якщо це помилка, вкажіть застосунок, пристрій і що сталося.',
+    messageHint: 'Введіть не більше 1000 символів',
+    submit: 'Надіслати повідомлення',
+    sending: 'Надсилання…',
+    afterSubmit: 'Відповім вам на пошту протягом 3 робочих днів.',
+    summaryTitle: 'Перевірте форму',
+    errorPrefix: 'Помилка:',
+    emailEmpty: 'Введіть пошту',
+    emailInvalid: 'Пошта має бути у форматі name@example.com',
+    messageEmpty: 'Введіть повідомлення',
+    messageTooLong: 'Повідомлення має бути не довшим за 1000 символів',
     consent:
       'Я погоджуюсь, що моє імʼя, email і повідомлення буде оброблено, щоб відповісти мені. Докладніше в [Політиці конфіденційності](/privacy).',
-    submit: 'Надіслати',
-    sending: 'Надсилаю…',
-    success: 'Дякую! Повідомлення надіслано. Я відповім на вказану пошту, зазвичай протягом 2–3 робочих днів.',
-    successMailto: 'Відкрито ваш поштовий застосунок з готовим листом. Натисніть «Надіслати» там.',
-    error: 'Не вдалося надіслати повідомлення. Спробуйте ще раз або напишіть напряму на',
-    invalidEmail: 'Вкажіть коректну адресу email.',
-    tooShort: 'Повідомлення занадто коротке.',
     needConsent: 'Потрібна ваша згода на обробку даних.',
+    success: 'Повідомлення надіслано. Я відповім вам на вказану пошту протягом 3 робочих днів.',
+    failure:
+      'Повідомлення не надіслано через збій на сайті. Спробуйте надіслати ще раз або напишіть мені на tatyana.smal@gmail.com',
+    trapLabel: 'Не заповнюйте це поле',
     or: 'Або напишіть напряму на',
   },
   en: {
     title: 'Contact me',
     intro: 'Have a question, an idea or want to collaborate? Leave a message and I will reply to your email.',
-    name: 'Your name',
-    email: 'Email for the reply',
-    topic: 'Topic',
+    name: 'Name (optional)',
+    email: 'Email',
+    topic: 'Topic (optional)',
     topics: [
-      { value: 'App question', label: 'App question' },
+      { value: '', label: '' },
+      { value: 'Question about the app', label: 'Question about the app' },
       { value: 'Bug report', label: 'Bug report' },
       { value: 'Idea or suggestion', label: 'Idea or suggestion' },
       { value: 'Collaboration', label: 'Collaboration' },
       { value: 'Other', label: 'Other' },
     ],
     message: 'Message',
-    messagePlaceholder: 'Tell me what this is about. For a bug, please include the app, your device and what happened.',
+    messageHint: 'Enter no more than 1000 characters',
+    submit: 'Send message',
+    sending: 'Sending…',
+    afterSubmit: "I'll reply to your email within 3 business days.",
+    summaryTitle: 'Check the form',
+    errorPrefix: 'Error:',
+    emailEmpty: 'Enter your email',
+    emailInvalid: 'Email must be in the format name@example.com',
+    messageEmpty: 'Enter your message',
+    messageTooLong: 'Message must be 1,000 characters or fewer',
     consent:
       'I agree that my name, email and message will be processed in order to reply to me. More in the [Privacy Policy](/privacy).',
-    submit: 'Send',
-    sending: 'Sending…',
-    success: 'Thank you! Your message has been sent. I will reply to the address you provided, usually within 2–3 business days.',
-    successMailto: 'Your email app has been opened with a ready message. Press “Send” there.',
-    error: 'Could not send the message. Please try again or write directly to',
-    invalidEmail: 'Please enter a valid email address.',
-    tooShort: 'The message is too short.',
     needConsent: 'Your consent to data processing is required.',
+    success: "Your message has been sent. I'll reply to the email you entered within 3 business days.",
+    failure:
+      "Your message wasn't sent because of a problem on the site. Try sending it again or email me at tatyana.smal@gmail.com",
+    trapLabel: 'Do not fill in this field',
     or: 'Or write directly to',
   },
 }

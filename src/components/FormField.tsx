@@ -22,6 +22,12 @@ export interface FormFieldProps
   error?: boolean;
   /** Текст помилки під полем. Показується разом з іконкою, коли `error` увімкнено. */
   errorText?: string;
+  /** Слово перед текстом помилки, яке чує лише екранний читач. В англійській версії — "Error:". */
+  errorPrefix?: string;
+  /** Підказка під полем (наприклад, ліміт символів). Поки показано помилку, її місце займає текст помилки. */
+  hint?: string;
+  /** `id` самого поля, щоб на нього можна було послатися (`href="#…"`). Без нього генерується свій. */
+  id?: string;
   /** Багаторядкове поле (для довгого тексту, наприклад повідомлення). */
   multiline?: boolean;
   /** Кількість видимих рядків багаторядкового поля. */
@@ -58,13 +64,15 @@ function ErrorIcon() {
 
 /**
  * Поле з підписом над ним: однорядкове, багаторядкове (`multiline`) або випадний список (`options`).
- * Звичайні атрибути `<input>` (`type`, `name`, `placeholder`, `defaultValue`, `value`, `onChange`,
- * `disabled`) передаються далі.
+ * Звичайні атрибути `<input>` (`type`, `name`, `autoComplete`, `placeholder`, `defaultValue`, `value`,
+ * `onChange`, `disabled`) передаються далі.
  */
 export function FormField({
   label,
   error = false,
   errorText,
+  errorPrefix = "Помилка:",
+  hint,
   multiline = false,
   options,
   id,
@@ -76,13 +84,15 @@ export function FormField({
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const errorId = `${inputId}-error`;
+  const hintId = `${inputId}-hint`;
   const showError = error && Boolean(errorText);
+  const showHint = !showError && Boolean(hint);
 
   const border = error ? "border-danger" : "border-ink-muted enabled:hover:border-ink";
   const common = {
     id: inputId,
     "aria-invalid": error || undefined,
-    "aria-describedby": showError ? errorId : undefined,
+    "aria-describedby": showError ? errorId : showHint ? hintId : undefined,
     className: `${control} ${border} ${className}`.trim(),
   };
 
@@ -112,10 +122,18 @@ export function FormField({
           {...(props as InputHTMLAttributes<HTMLInputElement>)}
         />
       )}
+      {showHint && (
+        <p id={hintId} className="text-caption text-ink-muted">
+          {hint}
+        </p>
+      )}
       {showError && (
         <p id={errorId} className="flex items-start gap-2 text-caption text-danger">
           <ErrorIcon />
-          <span>{errorText}</span>
+          <span>
+            <span className="sr-only">{`${errorPrefix} `}</span>
+            {errorText}
+          </span>
         </p>
       )}
     </div>
