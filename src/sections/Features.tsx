@@ -34,7 +34,7 @@ export function Features({ lang }: { lang: Lang }) {
           <h2>{t.blogTitle}</h2>
           <p>{t.blogText}</p>
           <div className="feature__arrow">
-            <ArrowLink href={path(lang, "#blog")} label={t.blogTitle} />
+            <ArrowLink href={path(lang, "/blog")} label={t.blogTitle} />
           </div>
         </div>
       </article>

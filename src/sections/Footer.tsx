@@ -29,8 +29,8 @@ export function Footer({ lang }: { lang: Lang }) {
           <h3>{t.pages}</h3>
           <ul>
             <li><Link href={path(lang, "#apps")}>{h.apps}</Link></li>
-            <li><Link href={path(lang, "#design")}>{h.design}</Link></li>
-            <li><Link href={path(lang, "#blog")}>{h.blog}</Link></li>
+            <li><Link href={path(lang, "/about")}>{h.design}</Link></li>
+            <li><Link href={path(lang, "/blog")}>{h.blog}</Link></li>
             <li><Link href={path(lang, "/about")}>{h.about}</Link></li>
           </ul>
         </nav>

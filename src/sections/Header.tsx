@@ -37,11 +37,13 @@ export function Header({ lang }: { lang: Lang }) {
   const t = header[lang];
   const pathname = usePathname();
   const contactHref = path(lang, "/contact");
+  // Поки сторінки «Дизайн» немає, вона веде на «Про мене»; «Блог» веде на ще не створену адресу (404).
+  // `page` позначає пункт, який підсвічується на цій сторінці.
   const links = [
     { href: path(lang, "#apps"), label: t.apps },
-    { href: path(lang, "#design"), label: t.design },
-    { href: path(lang, "#blog"), label: t.blog },
-    { href: path(lang, "/about"), label: t.about },
+    { href: path(lang, "/about"), label: t.design },
+    { href: path(lang, "/blog"), label: t.blog, page: path(lang, "/blog") },
+    { href: path(lang, "/about"), label: t.about, page: path(lang, "/about") },
   ];
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -75,10 +77,10 @@ export function Header({ lang }: { lang: Lang }) {
       <nav ref={navRef} className={`nav ${open ? "nav--open" : ""}`}>
         {links.map((link) => (
           <ButtonLink
-            key={link.href}
+            key={link.label}
             href={link.href}
             variant="menu"
-            current={pathname === link.href}
+            current={pathname === link.page}
             onClick={() => setOpen(false)}
           >
             {link.label}

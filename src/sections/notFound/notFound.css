@@ -1,0 +1,33 @@
+/* Сторінка 404. Великі цифри з котом замість нуля мають власні розміри, решта з токенів. */
+.not-found {
+  flex: 1;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-3) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+.not-found__crumbs { align-self: flex-start; margin-bottom: 0; }
+.not-found > h1 { font-size: var(--fs-display); line-height: var(--lh-display); }
+.not-found__code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  font-size: clamp(96px, 20vw, 192px);
+  font-weight: 500;
+  line-height: 1;
+}
+.not-found__cat {
+  display: block;
+  width: 1.2em;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.not-found__cat img { width: 100%; height: 100%; object-fit: cover; }
