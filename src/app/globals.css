@@ -255,8 +255,8 @@ body {
   --color-ink: #efdba9; /* Figma «Dark Color text2» */
   --color-ink-muted: #baaa9e;
   --color-danger: #ffb4ab; /* запропоновано: у макеті стану помилки немає */
-  --color-button: #efdba9; /* кнопки того самого кольору, що й текст */
-  --color-pill: #efdba9;
+  --color-button: #e2b87d; /* Figma «Dark Color Button2» */
+  --color-pill: #e2b87d;
   --color-button-label: #402510;
 
   --elevation-primary: 0 3px 3px rgb(252 241 234 / 0.5), inset 0 6px 6px rgb(64 37 16 / 0.25);
