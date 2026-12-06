@@ -10,9 +10,7 @@
   background: var(--color-about-canvas);
   color: var(--color-about-text);
 }
-.about h1,
-.about h2,
-.about h3 { margin: 0; font-weight: 400; text-wrap: balance; }
+.about main :is(h1, h2, h3) { margin: 0; font-weight: 400; text-wrap: balance; }
 .about main :is(h1, h2, h3) { font-family: var(--font-lora-about), Georgia, serif; }
 .about :where(main p, main ul, main ol) { margin: 0; }
 .about :where(main ul, main ol) { padding: 0; list-style: none; }
@@ -22,12 +20,9 @@
 .about-icon { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Шапка (як у макеті: 1272 × 116, кнопка 63 px) ---------- */
+/* Горизонтальні відступи десктопної шапки (поля 84 px на 1440, відступ між пунктами 36 px) спільні для всіх сторінок: див. legacy.css */
 @media (min-width: 1301px) {
-  .about .header { box-sizing: border-box; max-width: 1336px; min-height: 116px; margin: 0 auto; }
-  .about .nav { gap: 24px; }
-  .about .nav a:not(.btn) { padding-inline: 6px; }
-  .about .nav__tools { display: contents; }
-  .about .nav .nav__cta { padding: 17px 28px; font-weight: 500; }
+  .about .nav .nav__cta { padding-block: 17px; font-weight: 500; }
 }
 @media (min-width: 1101px) { .about .header { min-height: 116px; } }
 /* Тут відео починається одразу під шапкою, без прозорої смуги, як у картинки на головній */

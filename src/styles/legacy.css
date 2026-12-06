@@ -100,6 +100,24 @@
   color: var(--text);
 }
 
+/* Горизонтальна розкладка десктопної шапки зі сторінки «Про мене» (так вона на сайті й відповідає макету): для всіх сторінок.
+   Шапка до 1336 px по центру (вміст 1272 px, поля 84 px на 1440), меню притиснуте вправо: між пунктами 24 px і по 6 px з боків
+   (разом 36 px), мова, тема й кнопка через 24 px, кнопка з боків по 28 px. Висота й вертикальні відступи шапки не змінюються. */
+@media (min-width: 1301px) {
+  .header { box-sizing: border-box; width: 100%; max-width: 1336px; margin-inline: auto; }
+  .nav { gap: 24px; }
+  .nav a:not(.btn) { padding-inline: 6px; }
+  .nav .nav__cta { padding-inline: 28px; }
+}
+
+/* Макет головної: верхній відступ шапки 32 px (знизу 8), тож меню стоїть по центру відносно логотипа (його висота 116 px).
+   Логотип лежить поверх і не рухається; нижній виліт -24 px лишає блоки під шапкою на тих самих місцях.
+   На «Про мене» й сторінках застосунків шапка вже заввишки 116 px, меню там по центру, тому їх це не стосується. */
+@media (min-width: 1101px) {
+  .page .header,
+  .legal .header { padding-top: 32px; margin-bottom: -24px; }
+}
+
 /* the theme switch makes the menu wider: on small desktops use the tablet text size so the menu does not run into the logo */
 @media (min-width: 1101px) and (max-width: 1300px) {
   .nav { font-size: 20px; gap: 4px; }
@@ -723,7 +741,7 @@
 }
 :root[data-theme="dark"] :is(.page, .legal) { min-height: 100vh; background: var(--color-canvas); }
 /* на сторінках застосунків темна лише шапка (і підвал), тло під нею задаємо самі */
-:root[data-theme="dark"] .yarn .header { background: var(--color-canvas); }
+:root[data-theme="dark"] .yarn .header { background: var(--color-canvas); box-shadow: 0 0 0 100vmax var(--color-canvas); clip-path: inset(0 -100vmax); } /* шапка вужча за екран, тло йде на всю ширину */
 :root[data-theme="dark"] .page .card--app { --tint: color-mix(in srgb, var(--color-line) 70%, transparent); }
 :root[data-theme="dark"] .page .card,
 :root[data-theme="dark"] .page .feature { border-color: var(--color-frame); }
