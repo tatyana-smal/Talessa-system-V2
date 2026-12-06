@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LangToggle } from "./LangToggle";
 import logo from "@/assets/img/logo.png";
 import logoDark from "@/assets/img/logo-dark.webp";
-import { CONTACT_EMAIL, COPYRIGHT_YEAR, DEVELOPER_NAME } from "@/config";
+import { CONTACT_EMAIL, COPYRIGHT_YEAR, DEVELOPER_NAME, LINKEDIN_URL } from "@/config";
 import { footer, header } from "@/i18n/strings";
 import { path } from "@/i18n/config";
 import type { Lang } from "@/i18n/config";
@@ -23,6 +23,9 @@ export function Footer({ lang }: { lang: Lang }) {
           </Link>
           <p>{t.tagline}</p>
           <LangToggle lang={lang} label={h.switchTo} />
+          <a href={LINKEDIN_URL} className="footer__social" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
         </div>
 
         <nav className="footer__col" aria-label={t.pages}>

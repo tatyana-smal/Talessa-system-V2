@@ -382,6 +382,17 @@
   cursor: pointer;
 }
 .footer__lang:hover { background: var(--line); }
+.footer__social {
+  display: block;
+  width: fit-content;
+  margin-top: var(--space-3);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.2s;
+}
+.footer__social:hover { text-decoration-color: currentColor; }
 .footer__col h3 {
   margin-bottom: var(--space-3);
   font-family: var(--font-heading);

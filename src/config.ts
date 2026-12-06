@@ -1,6 +1,7 @@
 // Публічні контакти для підвалу й юридичних сторінок. Міняються тільки тут.
 // (Заплановано: окрема пошта проєкту замість особистої.)
 export const CONTACT_EMAIL = "tatyana.smal@gmail.com";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/tetiana-smal/";
 export const DEVELOPER_NAME = "Talessa";
 // Юридична особа: називаємо лише там, де питання юридичне (контакти, політика). Скрізь інде світиться бренд.
 export const LEGAL_ENTITY = { uk: "ФОП Смаль Т.В.", en: "Sole proprietor T. V. Smal (FOP Smal T.V.)" };
