@@ -27,6 +27,7 @@ export async function sendContact(
   const values = {
     name: field(data, "name"),
     email: field(data, "email"),
+    app: field(data, "app"),
     topic: field(data, "topic"),
     message: field(data, "message"),
     consent: data.get("consent") === "on",
@@ -61,7 +62,7 @@ export async function sendContact(
       replyTo: values.email,
       subject: `Заявка з сайту від ${visitor}`,
       text:
-        `Ім'я: ${values.name}\nПошта: ${values.email}\nТема: ${values.topic}\n\n` +
+        `Ім'я: ${values.name}\nПошта: ${values.email}\nЗастосунок: ${values.app}\nТема: ${values.topic}\n\n` +
         `Повідомлення:\n${values.message}`,
     });
     if (error) throw new Error(`${error.name}: ${error.message}`);

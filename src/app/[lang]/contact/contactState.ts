@@ -1,6 +1,7 @@
 export interface ContactValues {
   name: string;
   email: string;
+  app: string;
   topic: string;
   message: string;
   consent: boolean;
@@ -15,6 +16,6 @@ export interface ContactState {
 
 export const initialContactState: ContactState = {
   status: "idle",
-  values: { name: "", email: "", topic: "", message: "", consent: false },
+  values: { name: "", email: "", app: "", topic: "", message: "", consent: false },
   errors: {},
 };

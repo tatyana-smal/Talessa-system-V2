@@ -20,6 +20,7 @@ import { initialContactState } from "@/app/[lang]/contact/contactState";
 const ID = {
   name: "contact-name",
   email: "contact-email",
+  app: "contact-app",
   topic: "contact-topic",
   message: "contact-message",
   consent: "contact-consent",
@@ -105,6 +106,13 @@ export function ContactForm({ lang }: { lang: Lang }) {
             error={Boolean(state.errors.email)}
             errorText={state.errors.email}
             errorPrefix={t.errorPrefix}
+          />
+          <FormField
+            id={ID.app}
+            label={t.app}
+            name="app"
+            options={t.apps}
+            defaultValue={state.values.app}
           />
           <FormField
             id={ID.topic}

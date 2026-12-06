@@ -6,6 +6,8 @@ export interface ContactTexts {
   intro: string
   name: string
   email: string
+  app: string
+  apps: { value: string; label: string }[]
   topic: string
   topics: { value: string; label: string }[]
   message: string
@@ -25,6 +27,10 @@ export interface ContactTexts {
   failure: string
   trapLabel: string
   or: string
+  developerTitle: string
+  developerEntity: string
+  developerAddressLabel: string
+  developerAddressNote: string
 }
 
 export const contact: Record<Lang, ContactTexts> = {
@@ -33,6 +39,13 @@ export const contact: Record<Lang, ContactTexts> = {
     intro: 'Маєте питання, ідею чи хочете співпрацювати? Залиште повідомлення, і я відповім на вашу пошту.',
     name: "Ім'я (необов'язково)",
     email: 'Пошта',
+    app: "Застосунок (необов'язково)",
+    apps: [
+      { value: '', label: '' },
+      { value: 'My Yarn', label: 'My Yarn' },
+      { value: 'Health & Wellness Tracker', label: 'Health & Wellness Tracker' },
+      { value: 'Не про застосунок', label: 'Не про застосунок' },
+    ],
     topic: "Тема (необов'язково)",
     topics: [
       { value: '', label: '' },
@@ -61,12 +74,23 @@ export const contact: Record<Lang, ContactTexts> = {
       'Повідомлення не надіслано через збій на сайті. Спробуйте надіслати ще раз або напишіть мені на tatyana.smal@gmail.com',
     trapLabel: 'Не заповнюйте це поле',
     or: 'Або напишіть напряму на',
+    developerTitle: 'Про розробника',
+    developerEntity: 'Юридична особа',
+    developerAddressLabel: 'Поштова адреса',
+    developerAddressNote: 'Це адреса для листування, а не для особистих візитів.',
   },
   en: {
     title: 'Contact me',
     intro: 'Have a question, an idea or want to collaborate? Leave a message and I will reply to your email.',
     name: 'Name (optional)',
     email: 'Email',
+    app: 'App (optional)',
+    apps: [
+      { value: '', label: '' },
+      { value: 'My Yarn', label: 'My Yarn' },
+      { value: 'Health & Wellness Tracker', label: 'Health & Wellness Tracker' },
+      { value: 'Not about an app', label: 'Not about an app' },
+    ],
     topic: 'Topic (optional)',
     topics: [
       { value: '', label: '' },
@@ -95,5 +119,9 @@ export const contact: Record<Lang, ContactTexts> = {
       "Your message wasn't sent because of a problem on the site. Try sending it again or email me at tatyana.smal@gmail.com",
     trapLabel: 'Do not fill in this field',
     or: 'Or write directly to',
+    developerTitle: 'About the developer',
+    developerEntity: 'Legal entity',
+    developerAddressLabel: 'Mailing address',
+    developerAddressNote: 'This is a mailing address, not a place for visits.',
   },
 }

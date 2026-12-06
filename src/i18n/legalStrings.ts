@@ -1,5 +1,5 @@
 import type { Lang } from './config'
-import { CONTACT_EMAIL } from '../config'
+import { CONTACT_EMAIL, LEGAL_ENTITY } from '../config'
 
 /* Draft texts of the Privacy Policy and the Support page (both languages).
    **bold**, [link](url) and "\n" are supported by <Rich>.
@@ -28,7 +28,7 @@ export const privacy: Record<Lang, LegalDoc> = {
     title: 'Політика конфіденційності',
     updatedLabel: 'Остання редакція',
     tocLabel: 'Зміст',
-    intro: `Ця політика пояснює, які дані обробляють сайт **Talessa** та застосунки, представлені на ньому, навіщо це потрібно і як ви можете керувати своїми даними. Розробниця: Talessa. З усіх питань пишіть на ${mail}.`,
+    intro: `Ця політика пояснює, які дані обробляють сайт **Talessa** та застосунки, представлені на ньому, навіщо це потрібно і як ви можете керувати своїми даними. Розробниця: Talessa (${LEGAL_ENTITY.uk}). З усіх питань пишіть на ${mail}.`,
     sections: [
       {
         id: 'site',
@@ -113,7 +113,7 @@ export const privacy: Record<Lang, LegalDoc> = {
       {
         id: 'contact',
         title: 'Контакти',
-        blocks: [{ p: `Talessa\nEmail: ${mail}\nСторінка підтримки: [Підтримка](/support)` }],
+        blocks: [{ p: `Talessa (${LEGAL_ENTITY.uk})\nEmail: ${mail}\nСторінка підтримки: [Підтримка](/support)` }],
       },
     ],
   },
@@ -121,7 +121,7 @@ export const privacy: Record<Lang, LegalDoc> = {
     title: 'Privacy Policy',
     updatedLabel: 'Last updated',
     tocLabel: 'Contents',
-    intro: `This policy explains what data the **Talessa** website and the apps presented on it process, why, and how you can control your data. Developer: Talessa. For any questions, write to ${mail}.`,
+    intro: `This policy explains what data the **Talessa** website and the apps presented on it process, why, and how you can control your data. Developer: Talessa (${LEGAL_ENTITY.en}). For any questions, write to ${mail}.`,
     sections: [
       {
         id: 'site',
@@ -206,7 +206,7 @@ export const privacy: Record<Lang, LegalDoc> = {
       {
         id: 'contact',
         title: 'Contact',
-        blocks: [{ p: `Talessa\nEmail: ${mail}\nSupport page: [Support](/support)` }],
+        blocks: [{ p: `Talessa (${LEGAL_ENTITY.en})\nEmail: ${mail}\nSupport page: [Support](/support)` }],
       },
     ],
   },

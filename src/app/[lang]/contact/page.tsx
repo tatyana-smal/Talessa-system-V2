@@ -4,7 +4,7 @@ import { ContactForm } from "@/sections/ContactForm";
 import { Crumbs } from "@/sections/Crumbs";
 import { Footer } from "@/sections/Footer";
 import { Header } from "@/sections/Header";
-import { CONTACT_EMAIL } from "@/config";
+import { CONTACT_EMAIL, LEGAL_ENTITY, POSTAL_ADDRESS } from "@/config";
 import { hasLocale } from "@/i18n/config";
 import { contact } from "@/i18n/contactStrings";
 
@@ -31,6 +31,21 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         <p className="contact__direct">
           {t.or} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </p>
+        <section className="contact__developer" aria-labelledby="contact-developer">
+          <h2 id="contact-developer">{t.developerTitle}</h2>
+          <p>
+            <strong>Talessa</strong>
+            <br />
+            {t.developerEntity}: {LEGAL_ENTITY[lang]}
+          </p>
+          {POSTAL_ADDRESS[lang] && (
+            <p>
+              {t.developerAddressLabel}: {POSTAL_ADDRESS[lang]}
+              <br />
+              <span className="contact__note">{t.developerAddressNote}</span>
+            </p>
+          )}
+        </section>
       </main>
       <Footer lang={lang} />
     </div>
