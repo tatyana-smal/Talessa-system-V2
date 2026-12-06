@@ -285,6 +285,8 @@
   height: auto;
 }
 
+.yarn-hero__devices--yarn { right: 4%; bottom: 6%; width: 36%; }
+
 @media (max-width: 800px) {
   .yarn-features { flex-direction: column; }
   .yarn-hero__text p { max-width: 100%; }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { CaseImage, Lines, Phone } from "@/sections/CasePieces";
+import { CaseImage, Lines } from "@/sections/CasePieces";
 import { Crumbs } from "@/sections/Crumbs";
 import { Rich } from "@/components/Rich";
 import { hasLocale, path } from "@/i18n/config";
@@ -10,9 +10,7 @@ import { yarn } from "@/i18n/yarnStrings";
 import titleBg from "@/assets/img/yarn/title-bg.png";
 import titleBgEn from "@/assets/img/yarn/title-bg-en.webp";
 import endBg from "@/assets/img/yarn/end-bg.png";
-import screen1 from "@/assets/img/yarn/screen1.png";
-import screen2 from "@/assets/img/yarn/screen2.png";
-import screen3 from "@/assets/img/yarn/screen3.png";
+import devices from "@/assets/img/card-yarn-art.webp";
 import onboarding from "@/assets/img/yarn/onboarding.webp";
 import registration from "@/assets/img/yarn/registration.webp";
 import detail from "@/assets/img/yarn/detail.webp";
@@ -58,9 +56,7 @@ export default async function MyYarnPage({ params }: PageProps<"/[lang]/my-yarn"
             </h1>
             <p>{t.heroTagline}</p>
           </div>
-          <Phone screen={screen1} style={{ left: "63.75%", top: "41.9%" }} />
-          <Phone screen={screen2} style={{ left: "80.7%", top: "46%" }} />
-          <Phone screen={screen3} style={{ left: "69.8%", top: "57%" }} />
+          <Image className="yarn-hero__devices yarn-hero__devices--yarn" src={devices} alt="" sizes="(min-width: 1280px) 520px, 40vw" />
         </section>
 
         <section className="yarn-section">
