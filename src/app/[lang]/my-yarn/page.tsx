@@ -10,7 +10,7 @@ import { yarn } from "@/i18n/yarnStrings";
 import titleBg from "@/assets/img/yarn/title-bg.png";
 import titleBgEn from "@/assets/img/yarn/title-bg-en.webp";
 import endBg from "@/assets/img/yarn/end-bg.png";
-import devices from "@/assets/img/card-yarn-art.webp";
+import devices from "@/assets/img/yarn/devices.webp";
 import onboarding from "@/assets/img/yarn/onboarding.webp";
 import registration from "@/assets/img/yarn/registration.webp";
 import detail from "@/assets/img/yarn/detail.webp";
@@ -56,7 +56,7 @@ export default async function MyYarnPage({ params }: PageProps<"/[lang]/my-yarn"
             </h1>
             <p>{t.heroTagline}</p>
           </div>
-          <Image className="yarn-hero__devices yarn-hero__devices--yarn" src={devices} alt="" sizes="(min-width: 1280px) 520px, 40vw" />
+          <Image className="yarn-hero__devices yarn-hero__devices--yarn" src={devices} alt="" sizes="(min-width: 1280px) 440px, 35vw" />
         </section>
 
         <section className="yarn-section">

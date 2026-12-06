@@ -285,7 +285,7 @@
   height: auto;
 }
 
-.yarn-hero__devices--yarn { right: 4%; bottom: 6%; width: 36%; }
+.yarn-hero__devices--yarn { right: 2.3%; bottom: 2.5%; width: 34.4%; }
 
 @media (max-width: 800px) {
   .yarn-features { flex-direction: column; }
