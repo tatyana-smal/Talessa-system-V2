@@ -256,11 +256,12 @@
   position: absolute;
   pointer-events: none;
 }
+/* Figma: монітор і два телефони одним зображенням, 127 px завширшки на картці 342 px */
 .card--yarn .card__art {
-  right: 17px;
-  bottom: 21px;
-  width: 108px;
-  height: 134px;
+  right: 1.1%;
+  bottom: 29.6px;
+  width: 37.2%;
+  height: auto;
 }
 .card--health .card__art {
   right: 9px;
@@ -553,7 +554,7 @@
   .card--yarn .card__badge { left: 17.6%; top: -17.1%; }
   .card--health .card__badge { left: 27.5%; top: -17.1%; }
   .card--plants .card__badge { left: 29.5%; top: -17.1%; }
-  .card--yarn .card__art { right: 14px; bottom: 25px; width: 97px; height: 120.4px; }
+  .card--yarn .card__art { right: 4px; bottom: 26.6px; width: 114px; height: auto; }
   .card--health .card__art { right: 18px; bottom: 18px; width: 131px; height: 83px; }
 
   .features { gap: var(--space-1); padding: var(--space-1) var(--space-1) 48px; max-width: none; }
@@ -671,7 +672,7 @@
   .card--yarn .card__badge { left: 84px; top: 35px; }
   .card--health .card__badge { left: 82px; top: 18px; width: 155px; height: 81px; }
   .card--plants .card__badge { left: 82px; top: 46px; }
-  .card--yarn .card__art { right: 28px; bottom: 0; width: 144.4px; height: 179px; }
+  .card--yarn .card__art { right: 8px; bottom: 0; width: 170px; height: auto; }
   .card--health .card__art { right: 25px; bottom: 2px; width: 236px; height: 149.5px; }
 
   .features { flex-direction: column; gap: var(--space-1); padding: var(--space-1) var(--space-1) var(--space-5); }

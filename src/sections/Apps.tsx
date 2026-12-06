@@ -6,9 +6,9 @@ import { ArrowLink } from "./ArrowLink";
 import appYarn from "@/assets/img/app-yarn.png";
 import appHealth from "@/assets/img/app-health.png";
 import appPlants from "@/assets/img/app-plants.png";
-import cardPhones from "@/assets/img/card-phones.png";
+import cardYarn from "@/assets/img/card-yarn-art.webp";
 import cardDevices from "@/assets/img/card-devices.png";
-import cardPhonesDark from "@/assets/img/card-phones-dark.webp";
+import cardYarnDark from "@/assets/img/card-yarn-art-dark.webp";
 import cardDevicesDark from "@/assets/img/card-devices-dark.webp";
 import badgeUk from "@/assets/img/badge.png";
 import badgeEn from "@/assets/img/badge-en.webp";
@@ -26,7 +26,7 @@ interface App {
 }
 
 const apps: App[] = [
-  { key: "yarn", image: appYarn, art: { light: cardPhones, dark: cardPhonesDark }, href: "/my-yarn" },
+  { key: "yarn", image: appYarn, art: { light: cardYarn, dark: cardYarnDark }, href: "/my-yarn" },
   { key: "health", image: appHealth, art: { light: cardDevices, dark: cardDevicesDark }, href: "/health" },
   { key: "plants", image: appPlants, art: null, href: "#apps" },
 ];
