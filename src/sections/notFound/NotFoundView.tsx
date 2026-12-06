@@ -4,8 +4,6 @@ import Image from "next/image";
 import { useParams } from "next/navigation";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Crumbs } from "@/sections/Crumbs";
-import { Footer } from "@/sections/Footer";
-import { Header } from "@/sections/Header";
 import cat from "@/assets/img/404-cat.webp";
 import catDark from "@/assets/img/404-cat-dark.webp";
 import { defaultLang, hasLocale, path } from "@/i18n/config";
@@ -23,9 +21,8 @@ export function NotFoundView() {
   const t = notFoundPage[lang];
 
   return (
-    <div className="legal">
+    <>
       <title>{`${t.crumb} | Talessa`}</title>
-      <Header lang={lang} />
       <main className="not-found">
         <Crumbs lang={lang} trail={[{ label: t.crumb }]} className="legal__crumbs not-found__crumbs" />
         <p className="not-found__code font-heading text-ink" aria-label="404" role="img">
@@ -42,7 +39,6 @@ export function NotFoundView() {
           {t.home}
         </ButtonLink>
       </main>
-      <Footer lang={lang} />
-    </div>
+    </>
   );
 }

@@ -3,8 +3,6 @@ import Image, { getImageProps } from "next/image";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Crumbs } from "@/sections/Crumbs";
-import { Footer } from "@/sections/Footer";
-import { Header } from "@/sections/Header";
 import { CodeSplit } from "@/sections/about/CodeSplit";
 import { HeroVideo } from "@/sections/about/HeroVideo";
 import { PathSteps } from "@/sections/about/PathSteps";
@@ -34,9 +32,8 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   const posterUrl = getImageProps({ src: poster, alt: "", width: 1920, height: 1080 }).props.src;
 
   return (
-    <div className={`about ${loraAbout.variable}`}>
-      <Header lang={lang} />
-      <main>
+    <>
+      <main className={loraAbout.variable}>
         <section className="about-hero">
           <HeroVideo poster={posterUrl} pauseLabel={t.pauseVideo} playLabel={t.playVideo} />
           <Crumbs lang={lang} trail={[{ label: t.title }]} className="about-hero__crumbs" />
@@ -111,7 +108,6 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           </ButtonLink>
         </section>
       </main>
-      <Footer lang={lang} />
-    </div>
+    </>
   );
 }

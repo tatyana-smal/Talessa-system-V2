@@ -5,6 +5,9 @@ import "../../styles/legacy.css";
 import { fontVariables } from "../fonts";
 import { hasLocale, locales } from "@/i18n/config";
 import { ThemeScript } from "@/components/ThemeScript";
+import { Footer } from "@/sections/Footer";
+import { Header } from "@/sections/Header";
+import { PageShell } from "@/sections/PageShell";
 
 const description = {
   uk: "Талесса (Talessa): застосунки, що турбуються про те, що для нас важливе.",
@@ -34,7 +37,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html lang={lang} className={`${fontVariables} h-full antialiased`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col font-body">
         <ThemeScript />
-        {children}
+        <PageShell header={<Header lang={lang} />} footer={<Footer lang={lang} />}>
+          {children}
+        </PageShell>
       </body>
     </html>
   );

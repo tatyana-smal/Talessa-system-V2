@@ -1,5 +1,3 @@
-import { Footer } from "./Footer";
-import { Header } from "./Header";
 import { Crumbs } from "./Crumbs";
 import { Rich } from "@/components/Rich";
 import { LEGAL_UPDATED } from "@/config";
@@ -17,8 +15,7 @@ export function LegalPage({
   toc?: boolean;
 }) {
   return (
-    <div className="legal">
-      <Header lang={lang} />
+    <>
       <main className="legal__main">
         <Crumbs lang={lang} trail={[{ label: doc.title }]} className="legal__crumbs" />
         <h1>{doc.title}</h1>
@@ -63,7 +60,6 @@ export function LegalPage({
           </section>
         ))}
       </main>
-      <Footer lang={lang} />
-    </div>
+    </>
   );
 }
