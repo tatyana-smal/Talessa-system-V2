@@ -612,6 +612,7 @@
   .page > span[id] { position: absolute; } /* empty anchors must not create extra gaps */
   .page > .footer { margin-top: 0; }
   .header { margin-bottom: 0; }
+  .page > .header { margin-bottom: calc(-1 * var(--space-5)); } /* hero впритул під шапкою, як на десктопі: гасимо відступ 32 px між блоками */
   /* "My apps" heading + cards: their own vertical layout */
   .apps-block { display: flex; flex-direction: column; gap: var(--space-2); }
   .apps__heading { margin: 0; }
