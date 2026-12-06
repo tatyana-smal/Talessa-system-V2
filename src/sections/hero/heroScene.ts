@@ -45,7 +45,7 @@ const GRADIENT = {
     stops: [[0, 0, 0], [0.1015, 0.5, 1], [0.1469, 1, 1], [0.75, 1, 1], [0.8229, 0.9, 1], [0.8702, 0.6, 1], [1, 0, 1]],
   },
   dark: {
-    rect: [32, 43.6, 854],
+    rect: [32, 42.6, 854],
     axis: [1.03644, -0.03627],
     rgb: ["64 37 22", "64 37 22"],
     stops: [[0, 0, 0], [0.0433, 0.5, 1], [0.0817, 0.794, 1], [0.2067, 1, 1], [0.75, 1, 1], [0.8229, 0.9, 1], [0.8702, 0.6, 1], [1, 0, 1]],
@@ -133,7 +133,7 @@ void main(){
   color=steamed(q,picture+color*(1.-picture.a));
  }
  vec2 g=p-uRect.xy;
- if(g.x>=0.&&g.x<=uRect.z&&g.y>=0.&&g.y<=518.){
+ if(g.x>=0.&&g.x<=uRect.z&&g.y>=0.&&g.y<=519.){
   vec4 shade=texture2D(uGradient,vec2(clamp(g.x/uRect.z*uAxis.x+uAxis.y,0.,1.),.5));
   color=shade+color*(1.-shade.a);
  }
