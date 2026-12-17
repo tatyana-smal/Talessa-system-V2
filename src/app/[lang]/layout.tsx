@@ -4,6 +4,7 @@ import "../globals.css";
 import "../../styles/legacy.css";
 import { fontVariables } from "../fonts";
 import { hasLocale, locales } from "@/i18n/config";
+import { CursorTrail } from "@/components/CursorTrail";
 import { ThemeScript } from "@/components/ThemeScript";
 import { Footer } from "@/sections/Footer";
 import { Header } from "@/sections/Header";
@@ -40,6 +41,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <PageShell header={<Header lang={lang} />} footer={<Footer lang={lang} />}>
           {children}
         </PageShell>
+        <CursorTrail />
       </body>
     </html>
   );
