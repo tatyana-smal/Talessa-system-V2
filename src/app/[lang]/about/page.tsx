@@ -6,6 +6,7 @@ import { Crumbs } from "@/sections/Crumbs";
 import { CodeSplit } from "@/sections/about/CodeSplit";
 import { HeroVideo } from "@/sections/about/HeroVideo";
 import { PathSteps } from "@/sections/about/PathSteps";
+import { ScrollReveal } from "@/sections/about/ScrollReveal";
 import { FocusIcon } from "@/sections/about/icons";
 import poster from "@/assets/img/about/hero-poster.png";
 import portrait from "@/assets/img/about/portrait.jpg";
@@ -23,6 +24,19 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
     description: t.description,
     alternates: { languages: { uk: "/uk/about", en: "/en/about" } },
   };
+}
+
+// Привітання з'являється по словах; пробіли й переноси рядків лишаються між ними
+function words(text: string) {
+  return text.split(/(\s+)/).map((part, index) =>
+    index % 2 ? (
+      part
+    ) : (
+      <span key={index} data-reveal>
+        {part}
+      </span>
+    ),
+  );
 }
 
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
@@ -51,7 +65,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           </div>
         </section>
 
-        <section className="about-section about-who">
+        <ScrollReveal pin stagger={50} className="about-section" bodyClassName="about-who">
           <Image
             src={portrait}
             alt={t.portraitAlt}
@@ -60,34 +74,38 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           />
           <div className="about-who__text">
             <h2 className="about-h2">{t.whoTitle}</h2>
-            <p className="about-who__lead">{t.whoLead}</p>
-            <p className="about-who__more">{t.whoText}</p>
+            <p className="about-who__lead">{words(t.whoLead)}</p>
+            <p className="about-who__more">{words(t.whoText)}</p>
           </div>
-        </section>
+        </ScrollReveal>
 
         <PathSteps title={t.pathTitle} steps={t.path} />
 
-        <section className="about-section about-focus">
-          <h2 className="about-h2">{t.directionsTitle}</h2>
+        <ScrollReveal className="about-section about-focus">
+          <h2 className="about-h2" data-reveal>
+            {t.directionsTitle}
+          </h2>
           <ul>
-            {t.directions.map((item) => (
-              <li key={item.icon}>
+            {t.directions.map((item, index) => (
+              <li key={item.icon} data-reveal style={{ transitionDelay: `${index * 120}ms` }}>
                 <FocusIcon name={item.icon} />
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </li>
             ))}
           </ul>
-        </section>
+        </ScrollReveal>
 
         <CodeSplit t={t.split} />
 
-        <section className="about-section about-strengths">
+        <ScrollReveal pin stagger={200} className="about-section" bodyClassName="about-strengths">
           <div>
             <h2 className="about-h2">{t.strengthsTitle}</h2>
             <ul>
               {t.strengths.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item} data-reveal>
+                  {item}
+                </li>
               ))}
             </ul>
           </div>
@@ -99,7 +117,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
               ))}
             </p>
           </div>
-        </section>
+        </ScrollReveal>
 
         <section className="about-section about-cta">
           <h2>{t.ctaTitle}</h2>

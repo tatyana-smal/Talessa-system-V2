@@ -1,0 +1,86 @@
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
+
+/** Скільки закріплений блок ще стоїть на місці під час прокручування, у частках висоти екрана */
+const HOLD = 0.4;
+
+/**
+ * Секція, у якій елементи з `data-reveal` з'являються під час прокручування (і лишаються).
+ * Без `stagger` кожен елемент з'являється, коли доходить до нього прокрутка.
+ * Зі `stagger` прокрутка лише запускає появу, а далі елементи йдуть самі через рівні проміжки:
+ * паузи в прокручуванні її не зупиняють.
+ * З `pin` на широкому екрані вміст трохи стоїть на місці.
+ * Без JavaScript і при `prefers-reduced-motion` усе видно одразу й нічого не закріплюється.
+ */
+export function ScrollReveal({
+  pin = false,
+  stagger,
+  className,
+  bodyClassName,
+  children,
+}: {
+  pin?: boolean;
+  /** проміжок між появою сусідніх елементів, мс */
+  stagger?: number;
+  className: string;
+  bodyClassName?: string;
+  children: ReactNode;
+}) {
+  const section = useRef<HTMLElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = section.current;
+    const content = body.current;
+    if (!root || !content) return;
+    const items = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const reveal = () => {
+      const view = window.innerHeight;
+      // послідовність запускає перший елемент, коли піднявся достатньо високо
+      const started = stagger !== undefined && items[0]?.getBoundingClientRect().top < view * 0.7;
+      items.forEach((item, index) => {
+        if ("shown" in item.dataset) return;
+        const due = stagger === undefined ? item.getBoundingClientRect().top < view * 0.85 : started;
+        if (!due && !reduced.matches) return;
+        if (stagger !== undefined) item.style.transitionDelay = reduced.matches ? "" : `${index * stagger}ms`;
+        item.dataset.shown = "";
+      });
+    };
+
+    const layout = () => {
+      const pinned =
+        pin && !reduced.matches && window.innerWidth > 900 && content.offsetHeight <= window.innerHeight - 32;
+      content.style.position = pinned ? "sticky" : "";
+      content.style.top = pinned ? `${(window.innerHeight - content.offsetHeight) / 2}px` : "";
+      const style = getComputedStyle(root);
+      const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      root.style.minHeight = pinned ? `${content.offsetHeight + padding + HOLD * window.innerHeight}px` : "";
+      reveal();
+    };
+
+    root.dataset.ready = "";
+    layout();
+    const observer = new ResizeObserver(layout);
+    observer.observe(content);
+    window.addEventListener("resize", layout);
+    window.addEventListener("scroll", reveal, { passive: true });
+    reduced.addEventListener("change", layout);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", layout);
+      window.removeEventListener("scroll", reveal);
+      reduced.removeEventListener("change", layout);
+    };
+  }, [pin, stagger]);
+
+  return (
+    <section ref={section} className={`reveal ${className}`}>
+      <div ref={body} className={bodyClassName}>
+        {children}
+      </div>
+    </section>
+  );
+}

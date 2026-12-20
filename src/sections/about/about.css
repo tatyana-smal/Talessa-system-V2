@@ -95,7 +95,7 @@
 
 /* ---------- Хто я ---------- */
 .about-who { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 652px); gap: clamp(32px, 7.8vw, 112px); align-items: center; }
-.about-who__photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; }
+.about-who__photo { width: 100%; height: auto; max-height: calc(100svh - 64px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; }
 .about-who__text { display: flex; flex-direction: column; gap: 40px; }
 .about-who__lead { white-space: pre-line; font-family: var(--font-lora-about), Georgia, serif; font-size: clamp(24px, 2.5vw, 36px); line-height: 1.42; }
 .about .about-who__more { max-width: 520px; font-size: 20px; line-height: 1.6; color: var(--color-about-muted); }
@@ -135,8 +135,13 @@
 
 /* ---------- Ключові напрямки ---------- */
 .about-focus { padding-block: 120px; }
-.about-focus ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 64px; border-top: 1px solid var(--color-about-line); }
-.about-focus li { padding: 44px 28px 12px 0; }
+.about-focus ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 64px; }
+.about-focus li {
+  padding: 32px 24px;
+  border: 1px solid color-mix(in srgb, var(--color-about-text) 16%, transparent);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--color-about-text) 4%, transparent);
+}
 .about-focus .about-icon { width: 56px; height: 56px; margin-bottom: 44px; }
 .about-focus .about-icon path { stroke-dasharray: 120; animation: about-draw 6s ease-in-out infinite; }
 @keyframes about-draw {
@@ -285,6 +290,23 @@
 .about-approach p span { display: block; }
 .about-approach p span:last-child { color: var(--color-about-accent-text); }
 
+/* ---------- Поява під час прокручування (ScrollReveal) ---------- */
+.reveal[data-ready] [data-reveal] { opacity: 0; transition-property: opacity, translate, border-color; transition-duration: 0.7s; }
+.reveal[data-ready] :is(h2, li)[data-reveal] { translate: 0 32px; }
+.reveal[data-ready] [data-reveal][data-shown] { opacity: 1; translate: 0 0; }
+/* слова привітання й сильні сторони з'являються вдвічі швидше за картки */
+.reveal[data-ready] :is(.about-who, .about-strengths) [data-reveal] { transition-duration: 0.35s; }
+.about-focus li:hover { border-color: var(--color-about-knot); }
+/* невисокі екрани: щільніше, щоб закріплений блок вміщався повністю */
+@media (min-width: 901px) and (max-height: 820px) {
+  .about-strengths ul { margin-top: 24px; }
+  .about-strengths li { padding-block: 12px; }
+  .about-approach { padding: 40px; }
+  .about .about-approach p { margin-top: 24px; font-size: 28px; }
+  .about-who__text { gap: 24px; }
+  .about .about-who__lead { font-size: 26px; }
+}
+
 /* ---------- Заклик ---------- */
 .about-cta { display: flex; flex-direction: column; align-items: center; gap: 44px; padding-block: 104px; text-align: center; }
 .about-cta h2 { max-width: 760px; font-size: clamp(40px, 6vw, 84px); line-height: 1.1; letter-spacing: -0.02em; }
@@ -314,7 +336,7 @@
   .about-knot .about-icon { width: 28px; height: 28px; }
   .about-step h3 { font-size: 24px; }
   .about .about-step p { font-size: 17px; }
-  .about-focus ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-focus ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
   .about-split { width: calc(100% - 16px); padding: 72px 16px 24px; border-radius: 28px; }
   .about-design { justify-items: start; padding-left: 24px; }
   .about-card { width: min(300px, 76%); }
