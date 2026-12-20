@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
   };
 }
 
-// Привітання з'являється по словах; пробіли й переноси рядків лишаються між ними
+// Привітання й заклик з'являються по словах; пробіли й переноси рядків лишаються між ними
 function words(text: string) {
   return text.split(/(\s+)/).map((part, index) =>
     index % 2 ? (
@@ -119,12 +119,14 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           </div>
         </ScrollReveal>
 
-        <section className="about-section about-cta">
-          <h2>{t.ctaTitle}</h2>
-          <ButtonLink href={path(lang, "/contact")} size="lg" className="about-button">
-            {t.ctaAction}
-          </ButtonLink>
-        </section>
+        <ScrollReveal stagger={100} className="about-section about-cta" bodyClassName="about-cta__body">
+          <h2>{words(t.ctaTitle)}</h2>
+          <div data-reveal>
+            <ButtonLink href={path(lang, "/contact")} size="lg" className="about-button">
+              {t.ctaAction}
+            </ButtonLink>
+          </div>
+        </ScrollReveal>
       </main>
     </>
   );
