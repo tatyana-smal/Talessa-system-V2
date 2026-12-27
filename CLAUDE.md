@@ -76,7 +76,7 @@ Hero головної анімований на всіх ширинах: `src/se
 
 ## SEO
 
-- `metadataBase` (`SITE_URL`, домен без `/uk`) і спільна картинка шерингу `OG_IMAGE` (`public/og-default.jpg`, поки тимчасова) задані в `src/config.ts` і підключені в layout сайту.
+- `metadataBase` (`SITE_URL`, домен без `/uk`) і спільна картинка шерингу `OG_IMAGE` (`public/og-default.jpg`, 1200×630) задані в `src/config.ts` і підключені в layout сайту.
 - Нова сторінка задає свої `title` і `description`; `og:title` і `og:description` беруться з них. Якщо сторінка задає власний `openGraph`, він замінює спільний цілком: тоді вказуй `title`, `description` і `images`.
 - Запис блогу: title з назви, опис із Short description, картинка з поля OG, інакше спільна. Поля SEO title і Meta description з адмінки сайт не використовує.
 
