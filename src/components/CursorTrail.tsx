@@ -201,6 +201,7 @@ function Trail() {
           rot: rnd(0, Math.PI),
         });
       }
+      canvas.style.visibility = "visible";
       if (!raf) raf = requestAnimationFrame(frame);
     };
 
@@ -308,7 +309,11 @@ function Trail() {
       }
       g.globalAlpha = 1;
       raf = parts.length ? requestAnimationFrame(frame) : 0;
-      if (!parts.length) g.clearRect(0, 0, w, h);
+      // Порожній шар ховаємо: деякі відеокарти лишають на ньому «клякси», хоча полотно вже очищене
+      if (!parts.length) {
+        g.clearRect(0, 0, w, h);
+        canvas.style.visibility = "hidden";
+      }
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -324,7 +329,7 @@ function Trail() {
     <canvas
       ref={ref}
       aria-hidden="true"
-      style={{ position: "fixed", inset: 0, width: "100%", height: "100%", pointerEvents: "none", zIndex: 60 }}
+      style={{ position: "fixed", inset: 0, width: "100%", height: "100%", pointerEvents: "none", zIndex: 60, visibility: "hidden" }}
     />
   );
 }
