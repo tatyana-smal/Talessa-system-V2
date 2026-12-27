@@ -29,6 +29,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Усе, крім службових шляхів Next.js і файлів із розширенням (картинки, favicon)
-  matcher: ["/((?!_next|api|.*\\..*).*)"],
+  // Усе, крім службових шляхів Next.js, адмінки /keystatic і файлів із розширенням (картинки, favicon)
+  matcher: ["/((?!_next|api|keystatic(?:/|$)|.*\\..*).*)"],
 };

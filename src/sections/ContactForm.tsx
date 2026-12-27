@@ -8,8 +8,8 @@ import { FormField } from "@/components/FormField";
 import { Rich } from "@/components/Rich";
 import { contact } from "@/i18n/contactStrings";
 import type { Lang } from "@/i18n/config";
-import { sendContact } from "@/app/[lang]/contact/actions";
-import { initialContactState } from "@/app/[lang]/contact/contactState";
+import { sendContact } from "@/app/(site)/[lang]/contact/actions";
+import { initialContactState } from "@/app/(site)/[lang]/contact/contactState";
 
 /*
  * Форма «Написати мені». Перевірки робить серверна функція sendContact (noValidate, без required).

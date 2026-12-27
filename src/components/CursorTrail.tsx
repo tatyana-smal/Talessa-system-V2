@@ -37,7 +37,55 @@ type Glow = {
   x: number; y: number; vx: number; vy: number;
   r: number; born: number;
 };
-type Particle = Leaf | Ball | Glow;
+/** Сніжинка (лише в святковий період). */
+type Flake = {
+  kind: "flake";
+  x: number; y: number; vx: number; vy: number;
+  rot: number; vr: number; size: number; tone: number;
+  born: number; phase: number;
+};
+type Particle = Leaf | Ball | Glow | Flake;
+
+// Новорічні свята: з 1 грудня по 14 січня включно замість листя й клубочків летять сніжинки.
+// Після цього звичайний слід повертається сам, нічого міняти не треба.
+function isHolidays(date: Date) {
+  const month = date.getMonth(); // 0 — січень, 11 — грудень
+  return month === 11 || (month === 0 && date.getDate() <= 14);
+}
+// на світлому тлі білого не видно, тому там сніжинки блакитні; на темному — майже білі
+const SNOW_LIGHT = ["#4f86bd", "#6c9fd0", "#3f6f9f"];
+const SNOW_DARK = ["#ffffff", "#dbeafa", "#b9d6f2"];
+const SNOW = { max: 70, step: 28, life: 2600, alpha: 0.85 };
+
+/** Шестипроменева сніжинка з центром у (0, 0); дрібні — просто крапка. */
+function drawFlake(g: CanvasRenderingContext2D, s: number, color: string) {
+  if (s < 3.2) {
+    g.fillStyle = color;
+    g.beginPath();
+    g.arc(0, 0, s * 0.7, 0, Math.PI * 2);
+    g.fill();
+    return;
+  }
+  g.strokeStyle = color;
+  g.lineWidth = Math.max(0.8, s * 0.13);
+  g.lineCap = "round";
+  g.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const a = (i * Math.PI) / 3;
+    const cos = Math.cos(a);
+    const sin = Math.sin(a);
+    g.moveTo(0, 0);
+    g.lineTo(cos * s, sin * s);
+    if (s > 5) {
+      // бокові гілочки на великих
+      for (const side of [-0.8, 0.8]) {
+        g.moveTo(cos * s * 0.55, sin * s * 0.55);
+        g.lineTo(cos * s * 0.55 + Math.cos(a + side) * s * 0.35, sin * s * 0.55 + Math.sin(a + side) * s * 0.35);
+      }
+    }
+  }
+  g.stroke();
+}
 
 const GLOW = "255, 205, 120"; // тепле сонячне світло (rgb для rgba)
 
@@ -104,6 +152,12 @@ function Trail() {
     };
     resize();
 
+    const winter = isHolidays(new Date());
+    const max = winter ? SNOW.max : MAX;
+    const step = winter ? SNOW.step : STEP;
+    const life = winter ? SNOW.life : LIFE;
+    const alpha = winter ? SNOW.alpha : ALPHA;
+
     const parts: Particle[] = [];
     let raf = 0;
     let lastX = -1;
@@ -114,9 +168,19 @@ function Trail() {
 
     const spawn = (x: number, y: number, dx: number, dy: number) => {
       const now = performance.now();
-      if (parts.length >= MAX) parts.shift();
+      if (parts.length >= max) parts.shift();
       const roll = Math.random();
-      if (roll < 0.2) {
+      if (winter) {
+        parts.push({
+          kind: "flake",
+          x: x + rnd(-14, 14), y: y + rnd(-14, 14),
+          vx: dx * 0.01 + rnd(-0.2, 0.2), vy: rnd(0.25, 0.7),
+          rot: rnd(0, Math.PI), vr: rnd(-0.015, 0.015),
+          // дрібних більше, великі трапляються рідше
+          size: 1.8 + Math.random() ** 2 * 9, tone: Math.floor(rnd(0, 3)),
+          born: now, phase: rnd(0, 6),
+        });
+      } else if (roll < 0.2) {
         parts.push({
           kind: "glow", x, y,
           vx: rnd(-0.15, 0.15), vy: rnd(-0.1, 0.15),
@@ -152,7 +216,7 @@ function Trail() {
       lastX = e.clientX;
       lastY = e.clientY;
       dist += Math.hypot(dx, dy);
-      if (dist >= STEP) {
+      if (dist >= step) {
         dist = 0;
         spawn(e.clientX, e.clientY, dx, dy);
       }
@@ -160,17 +224,28 @@ function Trail() {
 
     const frame = (now: number) => {
       g.clearRect(0, 0, w, h);
+      const snow = document.documentElement.dataset.theme === "dark" ? SNOW_DARK : SNOW_LIGHT;
       for (let i = parts.length - 1; i >= 0; i--) {
         const p = parts[i];
-        const age = (now - p.born) / LIFE;
+        const age = (now - p.born) / life;
         if (age >= 1 || p.y > h + 20) {
           parts.splice(i, 1);
           continue;
         }
         // з'являється за 12 % життя, далі гасне
-        const fade = Math.min(age / 0.12, 1) * (1 - age * age) * ALPHA;
+        const fade = Math.min(age / 0.12, 1) * (1 - age * age) * alpha;
 
-        if (p.kind === "leaf") {
+        if (p.kind === "flake") {
+          p.x += p.vx + Math.sin(now / 520 + p.phase) * 0.3;
+          p.y += p.vy;
+          p.rot += p.vr;
+          g.save();
+          g.translate(p.x, p.y);
+          g.rotate(p.rot);
+          g.globalAlpha = fade;
+          drawFlake(g, p.size, snow[p.tone]);
+          g.restore();
+        } else if (p.kind === "leaf") {
           p.x += p.vx + Math.sin(now / 420 + p.phase) * 0.35;
           p.y += p.vy;
           p.rot += p.vr;

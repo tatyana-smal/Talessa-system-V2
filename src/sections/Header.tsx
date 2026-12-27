@@ -37,7 +37,7 @@ export function Header({ lang }: { lang: Lang }) {
   const t = header[lang];
   const pathname = usePathname();
   const contactHref = path(lang, "/contact");
-  // Поки сторінки «Дизайн» немає, вона веде на «Про мене»; «Блог» веде на ще не створену адресу (404).
+  // Поки сторінки «Дизайн» немає, вона веде на «Про мене».
   // `page` позначає пункт, який підсвічується на цій сторінці.
   const links = [
     { href: path(lang, "#apps"), label: t.apps },

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import "../globals.css";
-import "../../styles/legacy.css";
-import { fontVariables } from "../fonts";
+import "../../globals.css";
+import "../../../styles/legacy.css";
+import { fontVariables } from "../../fonts";
 import { hasLocale, locales } from "@/i18n/config";
 import { CursorTrail } from "@/components/CursorTrail";
 import { ThemeScript } from "@/components/ThemeScript";
 import { Footer } from "@/sections/Footer";
 import { Header } from "@/sections/Header";
+import { OG_IMAGE, SITE_URL } from "@/config";
 import { PageShell } from "@/sections/PageShell";
 
 const description = {
@@ -23,9 +24,13 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   return {
+    metadataBase: new URL(SITE_URL),
     title: { default: "Талесса — Talessa", template: "%s | Talessa" },
     description: description[lang],
     alternates: { languages: { uk: "/uk", en: "/en" } },
+    // Без title і description: кожна сторінка сама дає їх у og:title та og:description.
+    // Сторінка, що задає власний openGraph, замінює цей блок цілком.
+    openGraph: { type: "website", siteName: "Talessa", images: [OG_IMAGE] },
   };
 }
 
