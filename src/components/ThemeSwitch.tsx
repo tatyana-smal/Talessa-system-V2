@@ -67,7 +67,7 @@ export function ThemeSwitch({ label, disabled = false, loading = false }: ThemeS
       onClick={() => {
         if (!blocked) writeTheme(dark ? "light" : "dark");
       }}
-      className={`themesw${dark ? " themesw--dark" : ""} group relative inline-flex h-11 w-17 items-center rounded-full border border-line bg-chip p-1 text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+      className={`themesw${dark ? " themesw--dark" : ""} group relative inline-flex h-11 w-17 items-center rounded-full border border-line bg-chip p-1 text-button-label focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
         blocked ? "cursor-not-allowed" : "cursor-pointer"
       }${disabled ? " opacity-50" : ""}`}
     >

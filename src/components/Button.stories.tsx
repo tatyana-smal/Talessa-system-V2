@@ -12,7 +12,7 @@ const meta = {
 Кнопка для дій на сторінці: «Написати мені», «Переглянути застосунки». Кути — \`rounded-control\`.
 
 ### Параметри
-- \`variant\`: \`primary\` (за замовчуванням), \`secondary\`, \`menu\` (пункт меню без заливки й межі, відступи задає контекст), \`arrow\` (темна кругла стрілка 96×48 для десктопа й планшета) або \`arrowMobile\` (світла пігулка зі стрілкою 80×24 для мобільної). У стрілок підпис дає \`aria-label\`, \`children\` не потрібні.
+- \`variant\`: \`primary\` (за замовчуванням), \`secondary\`, \`menu\` (пункт меню без заливки й межі, відступи задає контекст), \`arrow\` (кругла стрілка 96×48 для десктопа й планшета) або \`arrowMobile\` (пігулка зі стрілкою 80×24 для мобільної). У стрілок підпис дає \`aria-label\`, \`children\` не потрібні.
 - \`size\`: \`md\` (звичайна, \`text-body\`, за замовчуванням) або \`lg\` (велика: \`text-body\` до 1024 px і \`text-lead\` від 1024 px). Для стрілок не діє.
 - \`loading\`: стан «у процесі» (Processed у Figma), \`false\` за замовчуванням. Спінер, \`aria-busy\`, натискання нічого не робить. У стрілок спінер замінює стрілку, у текстових кнопок стоїть перед підписом.
 - \`disabled\`: вимкнена кнопка, \`false\` за замовчуванням. Робиться через \`aria-disabled\`, не через атрибут \`disabled\`.
@@ -21,7 +21,7 @@ const meta = {
 
 ### Варіанти і стани
 Усі стани взято з макета Figma «UI Kit», значення лежать у токенах (\`globals.css\`).
-- **Default.** \`primary\`: заливка \`ink\` з легким градієнтом \`bg-fill-primary\`, підпис \`canvas\` жирним (12,69:1), тінь \`shadow-button-primary\`. \`secondary\`: без заливки, межа й підпис \`ink\` (обводка 1 px в обох темах), тінь \`shadow-button-secondary\`. \`arrow\`: як \`primary\`, 96×48. \`arrowMobile\`: заливка \`pill\`, стрілка \`chip-ink\`, тінь \`shadow-button-arrow-small\`.
+- **Default.** \`primary\`: заливка \`button\` (#384D31), підпис \`button-label\` (#DCD371) жирним (5,9:1), тінь \`shadow-button-primary\`. \`secondary\`: без заливки, межа й підпис \`ink\` (обводка 1 px в обох темах), тінь \`shadow-button-secondary\`. \`arrow\`: як \`primary\`, 96×48. \`arrowMobile\`: заливка \`button\`, стрілка \`button-label\`, тінь \`shadow-button-arrow-small\`.
 - **Focus.** Фокус з клавіатури (Tab) і наведення: світліша заливка (\`bg-fill-primary-focus\`; у \`secondary\` градієнт від білого до \`tint\`; у \`arrowMobile\` \`bg-fill-arrow-small-active\`). Для фокусу з клавіатури додатково контур 2 px \`ink\` з відступом (12,69:1 на \`canvas\`).
 - **Pressed.** Натиснута кнопка: сірувата заливка (\`bg-fill-primary-pressed\`) і тінь \`shadow-button-pressed\` зі зсувом 8 px.
 - **Processed.** \`loading\`: вигляд як Pressed, але зі спінером.

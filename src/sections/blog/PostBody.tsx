@@ -48,7 +48,7 @@ function render(node: RenderableTreeNode, key: number): ReactNode {
         height={height}
         alt={alt}
         title={title}
-        sizes="(min-width: 800px) 768px, 100vw"
+        sizes="100vw"
         // оптимізатор картинок не передає cookie, тому превʼю віддає їх напряму
         unoptimized={String(src).startsWith("/api/preview/")}
         className="mx-auto my-4 h-auto w-full rounded-control"

@@ -1,11 +1,11 @@
 import { Inter, Lora, Playfair } from "next/font/google";
 
-// Заголовки: Lora Medium. Текст: Inter (Regular, Bold; Extra Bold і Bold Italic для сторінок кейсів).
+// Заголовки: Lora Medium, у картках блогу SemiBold. Текст: Inter (Regular, Bold; Extra Bold і Bold Italic для сторінок кейсів).
 // Кирилиця потрібна, інакше next/font бере лише латиницю.
 export const lora = Lora({
   variable: "--font-lora",
   subsets: ["latin", "cyrillic"],
-  weight: "500",
+  weight: ["500", "600"],
 });
 
 export const inter = Inter({

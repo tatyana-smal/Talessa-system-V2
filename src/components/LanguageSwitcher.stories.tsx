@@ -20,7 +20,7 @@ const meta = {
 - \`loading\`: стан «у процесі», \`false\` за замовчуванням.
 
 ### Варіанти і стани
-- **Default** (згорнутий): видно лише активну мову (заливка \`ink\`, підпис \`canvas\`, тінь \`shadow-button-primary\`).
+- **Default** (згорнутий): видно лише активну мову (заливка \`button\`, підпис \`button-label\`, тінь \`shadow-button-primary\`).
 - **Focus** і наведення: активна мова світлішає (\`bg-fill-primary-focus\`).
 - **Pressed**: уся пігулка отримує тінь \`shadow-button-pressed\`.
 - **Processed** (\`loading\`): спінер замість назви мови, \`aria-busy\`.

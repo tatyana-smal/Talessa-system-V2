@@ -63,8 +63,8 @@ export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug
   const others = [...posts.slice(index + 1), ...posts.slice(0, Math.max(index, 0))].slice(0, 3);
 
   return (
-    <main className="mx-auto flex w-full max-w-page flex-1 flex-col px-4 pt-8 md:px-8 lg:mt-8">
-      <article className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+    <main className="mx-auto flex w-full max-w-page flex-1 flex-col px-4 pt-8 md:px-8 lg:mt-8 lg:max-w-none lg:px-article">
+      <article className="mx-auto flex w-full max-w-3xl flex-col gap-6 lg:max-w-none">
         <Crumbs lang={lang} trail={[{ label: t.title, href: path(lang, "/blog") }, { label: post.title }]} />
         <header className="flex flex-col gap-4 wrap-anywhere" lang="uk">
           <h1 className="font-heading text-heading text-ink md:text-display">{post.title}</h1>
@@ -76,7 +76,7 @@ export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug
             width={post.cover.width}
             height={post.cover.height}
             alt={post.coverAlt}
-            sizes="(min-width: 800px) 768px, 100vw"
+            sizes="100vw"
             preload
             unoptimized={post.cover.src.startsWith("/api/preview/")}
             className="mx-auto h-auto w-full rounded-card"

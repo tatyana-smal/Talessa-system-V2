@@ -22,27 +22,26 @@
   --radius-*: initial;
 
   /* Кольори (7 ролей) */
-  --color-canvas: #fcf1ea; /* фон сторінки, поля форми, підпис на темних кнопках */
-  --color-surface: #f9dcc2; /* картки, підвал */
+  --color-canvas: #fcf8ea; /* фон сторінки, поля форми, підпис на темних кнопках */
+  --color-surface: #f3e2c2; /* картки, підвал */
   --color-line: #baaa9e; /* лише декоративні лінії й розділювачі */
   --color-accent: #805131; /* акцент: фокус, заголовки-мітки */
   --color-ink: #402510; /* основний текст, заливка кнопок */
   --color-ink-muted: #6b5646; /* підписи, плейсхолдер, межі полів і карток (контраст ≥ 3:1) */
   --color-danger: #b00020; /* помилка: текст і межа поля (запропоновано) */
-  --color-tint: #e7d9ce; /* край градієнта пункту меню в станах focus і pressed (Figma: Color Text Button1) */
+  --color-tint: #e7e1ce; /* край градієнта пункту меню в станах focus і pressed (макет Figma «Блог», пункт «Блог») */
 
   /* Кольори кнопок і перемикачів (у темній темі міняються окремо від фону й тексту) */
-  --color-button: #402510; /* заливка головної кнопки, ручки й активної мови */
-  --color-button-label: #fcf1ea; /* підпис на головній кнопці */
-  --color-chip: #fcf1ea; /* світла пігулка: перемикачі, стрілка мобільної (однакова в обох темах) */
+  --color-button: #384d31; /* заливка головних кнопок і стрілок, ручки й активної мови (однакова в обох темах) */
+  --color-button-label: #dcd371; /* підпис і стрілка на головній кнопці */
+  --color-chip: #fcf8ea; /* світла пігулка: перемикачі, стрілка мобільної (однакова в обох темах) */
   --color-chip-ink: #402510; /* темний знак на світлій пігулці */
   --color-frame: #402510; /* рамки карток і блоків */
-  --color-pill: #fcf1ea; /* заливка пігулки зі стрілкою на мобільній (у темній темі інша) */
 
   /* Заливки станів кнопок (Figma): градієнти лежать поверх кольору кнопки. Класи bg-fill-* нижче */
-  --gradient-fill-primary: linear-gradient(179deg, rgb(71 43 25 / 0.2) 3.55%, rgb(56 32 15 / 0.2) 96.9%); /* default */
-  --gradient-fill-primary-focus: linear-gradient(179deg, rgb(255 255 255 / 0.4) 3.55%, rgb(53 35 22 / 0.4) 96.9%); /* hover, focus */
-  --gradient-fill-primary-pressed: linear-gradient(179deg, rgb(153 148 146 / 0.4) 3.55%, rgb(53 35 22 / 0.4) 96.9%); /* pressed, processed */
+  --gradient-fill-primary: none; /* default: чистий колір кнопки */
+  --gradient-fill-primary-focus: linear-gradient(179deg, rgb(255 255 255 / 0.2), rgb(55 66 4 / 0.35)); /* hover, focus */
+  --gradient-fill-primary-pressed: linear-gradient(179deg, rgb(55 66 4 / 0.55), rgb(55 66 4 / 0.35)); /* pressed, processed */
   --gradient-fill-secondary-active: linear-gradient(180deg, #f6dfca, rgb(202 170 146 / 0.8)); /* hover, focus, pressed, processed */
   --gradient-fill-secondary-pressed: var(--gradient-fill-secondary-active); /* у темній темі відрізняється від focus */
   --gradient-fill-switch-focus: linear-gradient(179deg, rgb(255 255 255 / 0.4) 3.55%, rgb(53 35 22 / 0.4) 96.9%); /* перемикачі: hover, focus */
@@ -99,13 +98,17 @@
 
   /* Ширина контенту й відстань між великими секціями */
   --container-page: 1440px; /* max-w-page */
+  --container-blog-card: 400px; /* max-w-blog-card: картка запису блогу (макет Figma 400 × 720) */
+  --spacing-blog-card-height: 720px; /* lg:min-h-blog-card-height */
   --spacing-section: 96px; /* mt-section, py-section: між великими секціями */
+  --spacing-article: 120px; /* lg:px-article: поля сторінки статті на десктопі */
 
   /* Відступи тексту в hero на десктопі (з макета Figma 1440 px): заголовок і абзац з кнопками */
   --spacing-hero-title: 109px; /* ml-hero-title */
   --spacing-hero-text: 204px; /* ml-hero-text */
 
   /* Пропорції картинок */
+  --aspect-blog-cover: 20 / 17; /* обкладинка картки запису блогу (Figma 400 × 340) */
   --aspect-cover: 5 / 4; /* обкладинка картки застосунку, десктоп */
   --aspect-cover-tablet: 244 / 280; /* обкладинка картки, планшет (три в ряд) */
   --aspect-cover-mobile: 375 / 344; /* обкладинка картки, мобільна */
@@ -200,7 +203,6 @@
   --color-button-label: var(--color-about-accent-text);
   --color-chip: var(--color-about-accent-text);
   --color-chip-ink: var(--color-about-deep);
-  --color-pill: var(--color-about-accent-text);
   --stroke-button-secondary: 1px;
   --elevation-primary: inset 0 4px 8px rgb(220 211 113 / 0.5);
   --elevation-pressed: inset 0 8px 12px rgb(25 19 16 / 0.5);
@@ -255,17 +257,10 @@ body {
   --color-ink: #efdba9; /* Figma «Dark Color text2» */
   --color-ink-muted: #baaa9e;
   --color-danger: #ffb4ab; /* запропоновано: у макеті стану помилки немає */
-  --color-button: #e2b87d; /* Figma «Dark Color Button2» */
-  --color-pill: #e2b87d;
-  --color-button-label: #402510;
-
   --elevation-primary: 0 3px 3px rgb(252 241 234 / 0.5), inset 0 6px 6px rgb(64 37 16 / 0.25);
   --elevation-secondary: 0 3px 3px rgb(252 241 234 / 0.5), inset 0 6px 6px rgb(64 37 16 / 0.25);
   --elevation-pressed: 8px 8px 8px rgb(252 241 234 / 0.5), inset 8px 8px 8px rgb(64 37 16 / 0.25);
 
-  --gradient-fill-primary: none;
-  --gradient-fill-primary-focus: linear-gradient(180deg, rgb(64 37 16 / 0.5), rgb(252 241 234 / 0.5));
-  --gradient-fill-primary-pressed: linear-gradient(180deg, rgb(64 37 16 / 0.5), rgb(252 241 234 / 0.5));
   --gradient-fill-secondary-active: linear-gradient(180deg, rgb(246 223 202 / 0.4), rgb(151 128 110 / 0.4));
   --gradient-fill-secondary-pressed: linear-gradient(180deg, #f6dfca, rgb(202 170 146 / 0.8));
   --gradient-fill-menu-focus: radial-gradient(circle farthest-side, rgb(231 217 206 / 0.2), rgb(224 196 180 / 0.2));

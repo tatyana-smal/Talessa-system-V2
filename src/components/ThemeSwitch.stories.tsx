@@ -29,7 +29,7 @@ const meta = {
 - Анімація вимикається, якщо в системі ввімкнено «зменшити рух».
 
 ### Токени
-\`chip\`, \`line\`, \`button\`, \`canvas\`, \`shadow-switch\`, \`bg-fill-switch-focus\`.
+\`chip\`, \`line\`, \`button\`, \`button-label\`, \`shadow-switch\`, \`bg-fill-switch-focus\`.
 
 ### Коли використовувати
 Один раз у шапці поряд із перемикачем мови.

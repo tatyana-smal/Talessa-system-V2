@@ -11,7 +11,7 @@ export interface ButtonProps
    * `primary` — темна залита кнопка для головної дії; `secondary` — контурна, для другорядної;
    * `menu` — пункт меню без заливки (заливка `tint` при наведенні й фокусі), розмір задає контекст;
    * `arrow` — кругла темна кнопка зі стрілкою 96×48 (десктоп, планшет);
-   * `arrowMobile` — світла пігулка зі стрілкою 80×24 (мобільна). У стрілок підпис дає `aria-label`.
+   * `arrowMobile` — пігулка зі стрілкою 80×24 (мобільна). У стрілок підпис дає `aria-label`.
    */
   variant?: ButtonVariant;
   /** `md` — звичайна (16 px); `lg` — велика (24 px). Для стрілок не діє. */
@@ -60,7 +60,7 @@ const variants: Record<ButtonVariant, string> = {
     "aria-busy:bg-canvas aria-busy:bg-fill-secondary-pressed aria-busy:shadow-button-pressed",
   arrow: `${primaryLook} h-12 w-24 px-0`,
   arrowMobile:
-    "h-6 w-20 border border-transparent bg-pill px-0 text-chip-ink shadow-button-arrow-small " +
+    "h-6 w-20 border border-button bg-button px-0 text-button-label shadow-button-arrow-small " +
     "not-aria-disabled:not-aria-busy:not-active:hover:bg-fill-arrow-small-active " +
     "not-aria-disabled:not-aria-busy:not-active:focus-visible:bg-fill-arrow-small-active " +
     "not-aria-disabled:active:bg-fill-arrow-small-active not-aria-disabled:active:shadow-chip-pressed " +

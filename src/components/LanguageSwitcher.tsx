@@ -107,7 +107,7 @@ export function LanguageSwitcher({
               onClick={() => {
                 if (!blocked) setOpen((value) => !value);
               }}
-              className={`langsw__opt langsw__opt--active ${option}${size} bg-button text-canvas shadow-switch ${
+              className={`langsw__opt langsw__opt--active ${option}${size} bg-button text-button-label shadow-switch ${
                 blocked ? "cursor-not-allowed" : activeStates
               }${disabled ? " opacity-50" : ""}`}
             >
