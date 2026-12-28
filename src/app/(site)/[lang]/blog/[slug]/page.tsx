@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { OG_IMAGE } from "@/config";
 import { hasLocale, path } from "@/i18n/config";
 import { blogPage } from "@/i18n/blogStrings";
 import { notFoundPage } from "@/i18n/notFoundStrings";
-import { getPost, getPosts } from "@/lib/blog";
+import { getPost, getPosts, getPreviewPost } from "@/lib/blog";
+import { fromGitHub, getGitHubToken } from "@/lib/preview";
 import { fit } from "@/sections/blog/fit";
 import { PostBody } from "@/sections/blog/PostBody";
 import { PostGrid } from "@/sections/blog/PostGrid";
@@ -22,9 +24,18 @@ export async function generateStaticParams() {
   return posts.length > 0 ? posts.map(({ slug }) => ({ slug })) : [{ slug: "__none__" }];
 }
 
+/** У режимі превʼю — запис із чернетками, інакше лише видимий. */
+async function loadPost(slug: string) {
+  if (!(await draftMode()).isEnabled) return getPost(slug);
+  const token = fromGitHub ? await getGitHubToken() : null;
+  // Вхід в адмінку минув: показуємо те саме, що бачить відвідувач
+  if (fromGitHub && !token) return getPost(slug);
+  return getPreviewPost(slug, token);
+}
+
 export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
-  const post = hasLocale(lang) ? await getPost(slug) : null;
+  const post = hasLocale(lang) ? await loadPost(slug) : null;
   if (!post) return hasLocale(lang) ? { title: notFoundPage[lang].crumb } : {};
   const { title, summary: description, ogImage } = post;
   return {
@@ -43,7 +54,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
 export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug]">) {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
-  const post = await getPost(slug);
+  const post = await loadPost(slug);
   if (!post) notFound();
   const t = blogPage[lang];
   // наступні за порядком записи, по колу
@@ -67,6 +78,7 @@ export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug
             alt={post.coverAlt}
             sizes="(min-width: 800px) 768px, 100vw"
             preload
+            unoptimized={post.cover.src.startsWith("/api/preview/")}
             className="mx-auto h-auto w-full rounded-card"
             style={fit(post.cover)}
           />

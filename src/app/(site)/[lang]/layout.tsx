@@ -10,6 +10,7 @@ import { Footer } from "@/sections/Footer";
 import { Header } from "@/sections/Header";
 import { OG_IMAGE, SITE_URL } from "@/config";
 import { PageShell } from "@/sections/PageShell";
+import { PreviewBanner } from "@/sections/PreviewBanner";
 
 const description = {
   uk: "Талесса (Talessa): застосунки, що турбуються про те, що для нас важливе.",
@@ -47,6 +48,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {children}
         </PageShell>
         <CursorTrail />
+        <PreviewBanner lang={lang} />
       </body>
     </html>
   );

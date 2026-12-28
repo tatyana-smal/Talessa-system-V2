@@ -6,6 +6,12 @@ export const postTypes: Record<Lang, { article: string; "case-study": string; no
   en: { article: "Article", "case-study": "Case study", note: "Note" },
 };
 
+/** Плашка режиму превʼю (її бачить лише редактор). */
+export const previewBanner: Record<Lang, { text: string; exit: string }> = {
+  uk: { text: "Режим превʼю: видно чернетки.", exit: "Вийти з превʼю" },
+  en: { text: "Preview mode: drafts are visible.", exit: "Exit preview" },
+};
+
 /** Тексти сторінок блогу. Самі записи поки є лише українською. */
 export const blogPage: Record<
   Lang,

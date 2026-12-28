@@ -29,6 +29,7 @@ export default config({
       label: "Blog",
       path: "content/blog/*/",
       slugField: "slug",
+      previewUrl: "/api/preview/start?slug={slug}",
       entryLayout: "content",
       format: { contentField: "content" },
       // Тип `columns` знає лише поля з простим значенням; `status` показує текст через `toString`

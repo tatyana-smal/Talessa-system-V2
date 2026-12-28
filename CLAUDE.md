@@ -61,6 +61,7 @@ Hero головної анімований на всіх ширинах: `src/se
 
 - Адмінка: `/keystatic` (англійською). На живому сайті GitHub-режим: збереження комітяться прямо в `main` (репозиторій `tatyana-smal/Talessa-system-V2`), Vercel після цього деплоїть сайт; перед локальними змінами роби `git pull`. Локально (`npm run dev`) за замовчуванням локальний режим: зміни пишуться у файли проєкту. GitHub-режим локально: `NEXT_PUBLIC_KEYSTATIC_GITHUB=1`.
 - Змінні GitHub-режиму (`.env` локально і Vercel): `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`. Без перших трьох збірка проходить, а API адмінки на живому сайті відповідає 503.
+- Превʼю чернеток: кнопка Preview в адмінці (`previewUrl`) веде на `/api/preview/start`, той вмикає Draft Mode (лише з правом запису в репозиторій) і відкриває `/uk/blog/<slug>`. У цьому режимі запис і його картинки читаються з гілки `main` на GitHub токеном з cookie Keystatic (`src/lib/preview.ts`), знизу плашка `PreviewBanner`. Список блогу чернеток не показує.
 - Конфіг: `keystatic.config.ts` у корені. Колекція `blog` (у списку: `order`, `status`).
 - Кейси (записи блогу): `content/blog/<slug>/index.mdoc` (поля у frontmatter, текст у Markdoc). Slug вписується вручну (`a-z`, `0-9`, `-`) і є назвою теки.
 - Картинки кейсів (обкладинка, OG, картинки в тексті): `public/images/work/<slug>/`. Теку зі slug Keystatic додає сам, `{slug}` у шляхах конфігу не пишемо.
