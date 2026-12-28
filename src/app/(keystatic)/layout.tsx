@@ -11,7 +11,7 @@ export default function AdminLayout() {
   return (
     <html lang="en">
       <body>
-        {process.env.NODE_ENV === "development" ? <KeystaticApp /> : <p>The admin works only on your own computer (npm run dev).</p>}
+        <KeystaticApp />
       </body>
     </html>
   );

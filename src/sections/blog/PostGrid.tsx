@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { path } from "@/i18n/config";
 import type { Lang } from "@/i18n/config";
-import { blogPage } from "@/i18n/blogStrings";
 import type { PostSummary } from "@/lib/blog";
 import { PostMeta } from "./PostMeta";
 
@@ -33,7 +32,7 @@ export function PostGrid({ lang, posts, heading: Heading }: { lang: Lang; posts:
                   {post.title}
                 </Link>
               </Heading>
-              <PostMeta post={post} tagsLabel={blogPage[lang].tags} />
+              <PostMeta lang={lang} post={post} />
               {post.summary && <p className="text-body text-ink">{post.summary}</p>}
             </div>
           </article>

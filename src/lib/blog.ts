@@ -25,7 +25,7 @@ export interface Picture {
 export interface PostSummary {
   slug: string;
   title: string;
-  role: string;
+  type: Entry["type"];
   year: string;
   tags: string[];
   summary: string;
@@ -73,7 +73,7 @@ async function summarize(slug: string, entry: Entry): Promise<PostSummary> {
   return {
     slug,
     title: entry.title,
-    role: entry.role.trim(),
+    type: entry.type,
     // рік проєкту з адмінки, а якщо поле порожнє, то рік дати публікації
     year: entry.year ? String(entry.year) : (entry.status.date?.slice(0, 4) ?? ""),
     tags: entry.tags.map((tag) => tag.trim()).filter(Boolean),

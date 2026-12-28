@@ -1,5 +1,11 @@
 import type { Lang } from "./config";
 
+/** Назви видів публікації (поле Type в адмінці). */
+export const postTypes: Record<Lang, { article: string; "case-study": string; note: string }> = {
+  uk: { article: "Стаття", "case-study": "Кейс", note: "Нотатка" },
+  en: { article: "Article", "case-study": "Case study", note: "Note" },
+};
+
 /** Тексти сторінок блогу. Самі записи поки є лише українською. */
 export const blogPage: Record<
   Lang,

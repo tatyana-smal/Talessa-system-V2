@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // У GitHub-режимі Keystatic локально переходить з localhost на 127.0.0.1
+  allowedDevOrigins: ["127.0.0.1"],
   cacheComponents: true,
   partialPrefetching: true,
   // Адмінка замінює картинку під тією самою назвою, тому стиснуту копію не тримаємо годинами

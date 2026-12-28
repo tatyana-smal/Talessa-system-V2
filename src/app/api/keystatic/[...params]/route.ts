@@ -1,12 +1,20 @@
 import { makeRouteHandler } from "@keystatic/next/route-handler";
 import config from "../../../../../keystatic.config";
 
-const handler = makeRouteHandler({ config });
+// У GitHub-режимі поза розробкою makeRouteHandler без цих змінних кидає помилку вже під час збірки
+const ready =
+  process.env.NODE_ENV === "development" ||
+  Boolean(
+    process.env.KEYSTATIC_GITHUB_CLIENT_ID &&
+      process.env.KEYSTATIC_GITHUB_CLIENT_SECRET &&
+      process.env.KEYSTATIC_SECRET,
+  );
 
-// Локальний режим не має входу за паролем і віддає файли сервера будь-кому,
-// тому поза розробкою API адмінки вимкнений
-const closed = async () => new Response("Not Found", { status: 404 });
-const dev = process.env.NODE_ENV === "development";
+const notConfigured = async () =>
+  new Response("Keystatic is not configured: the KEYSTATIC environment variables are missing.", {
+    status: 503,
+  });
 
-export const GET = dev ? handler.GET : closed;
-export const POST = dev ? handler.POST : closed;
+export const { GET, POST } = ready
+  ? makeRouteHandler({ config })
+  : { GET: notConfigured, POST: notConfigured };

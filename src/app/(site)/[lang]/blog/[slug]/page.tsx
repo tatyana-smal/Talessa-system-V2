@@ -57,7 +57,7 @@ export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug
         <Crumbs lang={lang} trail={[{ label: t.title, href: path(lang, "/blog") }, { label: post.title }]} />
         <header className="flex flex-col gap-4 wrap-anywhere" lang="uk">
           <h1 className="font-heading text-heading text-ink md:text-display">{post.title}</h1>
-          <PostMeta post={post} tagsLabel={t.tags} />
+          <PostMeta lang={lang} post={post} />
         </header>
         {post.cover && (
           <Image

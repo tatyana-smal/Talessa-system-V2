@@ -9,12 +9,12 @@ const dateLabel = "Publication date";
 
 const optionalDate = fields.date({
   label: dateLabel,
-  description: "The day the post was or will be published. Required only for Scheduled.",
+  description: "День, коли статтю опубліковано або буде опубліковано. Обов’язкова лише для Scheduled.",
 });
 
 const requiredDate = fields.date({
   label: dateLabel,
-  description: "The post is planned to appear on the site on this day.",
+  description: "У цей день стаття має з’явитися на сайті.",
   validation: { isRequired: true },
 });
 

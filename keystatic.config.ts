@@ -1,12 +1,27 @@
 import { collection, config, fields } from "@keystatic/core";
+import { createElement } from "react";
 import { publicationField } from "./src/keystatic/publicationField";
 
 // Keystatic сам додає в шлях картинки теку з slug запису, тому {slug} тут не пишемо.
 const images = { directory: "public/images/work", publicPath: "/images/work/" };
 
+/** Підказка з жирними форматами: `**WebP**`. Тип Keystatic знає лише рядок, але малює й елементи React. */
+const hint = (text: string) =>
+  createElement(
+    "span",
+    null,
+    ...text.split("**").map((part, i) => (i % 2 ? createElement("strong", { key: i }, part) : part)),
+  ) as unknown as string;
+
+// На живому сайті адмінка зберігає прямо в GitHub (гілка main), локально пише у файли проєкту.
+// NEXT_PUBLIC_KEYSTATIC_GITHUB=1 вмикає GitHub-режим і локально, наприклад щоб створити GitHub App.
+const useGitHub =
+  process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
+
 export default config({
-  // Поки що зміни пишуться у файли проєкту на цьому комп'ютері; GitHub підключимо пізніше
-  storage: { kind: "local" },
+  storage: useGitHub
+    ? { kind: "github", repo: "tatyana-smal/Talessa-system-V2" }
+    : { kind: "local" },
   locale: "en-US",
   ui: { brand: { name: "Talessa" } },
   collections: {
@@ -21,13 +36,13 @@ export default config({
       schema: {
         title: fields.text({
           label: "Title",
-          description: "The headline shown on the card and at the top of the post.",
+          description: "Заголовок, який видно на картці та вгорі статті.",
           validation: { isRequired: true },
         }),
         slug: fields.text({
           label: "Page address (slug)",
           description:
-            "The end of the page link, for example food-delivery-redesign. Use only small English letters, numbers and hyphens.",
+            "Кінець адреси сторінки, наприклад food-delivery-redesign. Тільки малі англійські літери, цифри й дефіси.",
           validation: {
             isRequired: true,
             pattern: {
@@ -39,68 +54,74 @@ export default config({
         status: publicationField({
           label: "Status",
           description:
-            "Draft: still being written. Published: ready to be shown on the site. Scheduled: planned for a date.",
+            "Draft: чернетка, ще пишеться. Published: готова, показується на сайті. Scheduled: запланована на певну дату.",
         }),
         order: fields.integer({
           label: "Order",
           description:
-            "The position of the post in the list: 1 comes first. Give every post its own number.",
+            "Місце статті в списку: 1 стоїть першою. Кожній статті давайте свій номер.",
           validation: { isRequired: true },
         }),
-        role: fields.text({
-          label: "Role",
-          description: "Your role, for example UX designer. Shown on the card; leave empty to hide.",
+        type: fields.select({
+          label: "Type",
+          description: "Вид публікації. Показується на картці та в статті.",
+          options: [
+            { value: "article", label: "Стаття: есе, авторський матеріал" },
+            { value: "case-study", label: "Кейс: опис проєкту, виконаної роботи" },
+            { value: "note", label: "Нотатка: коротке спостереження, невелика публікація" },
+          ],
+          defaultValue: "article",
         }),
         year: fields.integer({
           label: "Year",
-          description: "The year shown on the card. Leave empty to use the year of the publication date.",
+          description: "Рік, який видно на картці. Якщо порожньо, береться рік із дати публікації.",
         }),
         category: fields.text({
           label: "Category",
-          description: "The topic of the post, for example Knitting.",
+          description: "Тема статті, наприклад В’язання.",
         }),
         tags: fields.array(fields.text({ label: "Tag" }), {
           label: "Tags",
           description:
-            "Platform and industry labels shown on the card, one per line, for example Mobile or E-commerce.",
+            "Мітки на картці: платформа й індустрія, по одній у рядку, наприклад Mobile або E-commerce.",
           itemLabel: (props) => props.value,
         }),
         summary: fields.text({
           label: "Short description",
-          description: "One or two sentences shown on the card.",
+          description: "Одне-два речення, які видно на картці.",
           multiline: true,
         }),
         cover: fields.image({
           label: "Cover image",
-          description: "The picture shown on the card.",
+          description: hint("Картинка на картці. Формат: **WebP**. Картинки, які ви вставляєте в текст статті, теж мають бути **WebP**."),
           ...images,
         }),
         coverAlt: fields.text({
           label: "Cover image description (alt text)",
           description:
-            "Describe what is in the picture. It is read aloud by screen readers and shown if the picture does not load.",
+            "Опишіть, що на картинці. Цей текст читають скрінрідери; його видно, якщо картинка не завантажилась.",
         }),
         featured: fields.checkbox({
           label: "Featured",
-          description: "Tick to highlight this post.",
+          description: "Поставте галочку, щоб виділити статтю.",
         }),
         seoTitle: fields.text({
           label: "SEO title",
-          description: "The title shown in search results such as Google.",
+          description: "Заголовок у результатах пошуку, наприклад у Google.",
         }),
         metaDescription: fields.text({
           label: "Meta description",
-          description: "The short text shown under the title in search results.",
+          description: "Короткий текст під заголовком у результатах пошуку.",
           multiline: true,
         }),
         ogImage: fields.image({
           label: "Sharing image (OG)",
-          description: "The picture people see when the link is shared in a messenger or social network.",
+          description: hint("Картинка, яку бачать, коли посиланням діляться в месенджері чи соцмережі. Формат: **JPG** або **PNG**."),
           ...images,
         }),
         content: fields.markdoc({
           label: "Post text",
-          description: "Write the post here. You can mix text, headings and pictures.",
+          description: "Тут пишіть статтю. Можна чергувати текст, заголовки й картинки. Картинки в тексті мають бути у форматі WebP.",
           options: { image: images },
         }),
       },
