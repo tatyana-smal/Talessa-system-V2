@@ -59,7 +59,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
               <em>{t.heroAccent}</em>
             </h1>
             <p>{t.heroText}</p>
-            <ButtonLink href={path(lang, "#apps")} size="lg" className="about-button">
+            <ButtonLink href={path(lang, "/apps")} size="lg" className="about-button">
               {t.projects}
             </ButtonLink>
           </div>

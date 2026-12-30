@@ -18,24 +18,34 @@ import { home } from "@/i18n/strings";
 import { path } from "@/i18n/config";
 import type { Lang } from "@/i18n/config";
 
+/** `href: null` — у застосунку ще немає своєї сторінки. */
 interface App {
   key: "yarn" | "health" | "plants";
   image: StaticImageData;
   art: { light: StaticImageData; dark: StaticImageData } | null;
-  href: string;
+  href: string | null;
 }
 
-const apps: App[] = [
+export const apps: App[] = [
   { key: "yarn", image: appYarn, art: { light: cardYarn, dark: cardYarnDark }, href: "/my-yarn" },
   { key: "health", image: appHealth, art: { light: cardDevices, dark: cardDevicesDark }, href: "/health" },
-  { key: "plants", image: appPlants, art: null, href: "#apps" },
+  { key: "plants", image: appPlants, art: null, href: null },
 ];
+
+/** Бірка «У розробці»: картинка під мову й тему. Місце задає `className`. */
+export function DevBadge({ lang, className }: { lang: Lang; className: string }) {
+  const alt = home[lang].inDevelopment;
+  return (
+    <>
+      <Image src={lang === "uk" ? badgeUk : badgeEn} alt={alt} className={`${className} theme-light-only`} />
+      <Image src={lang === "uk" ? badgeUkDark : badgeEnDark} alt={alt} className={`${className} theme-dark-only`} />
+    </>
+  );
+}
 
 /** Блок «Мої застосунки» зі старого проєкту: картка-заголовок і три картки застосунків. */
 export function Apps({ lang }: { lang: Lang }) {
   const t = home[lang];
-  const badge = lang === "uk" ? badgeUk : badgeEn;
-  const badgeDark = lang === "uk" ? badgeUkDark : badgeEnDark;
 
   return (
     <div className="apps-block">
@@ -43,7 +53,7 @@ export function Apps({ lang }: { lang: Lang }) {
       <section className="apps" id="apps">
         <div className="card card--title">
           <h2>{t.myApps}</h2>
-          <ArrowLink href={path(lang, "#apps")} label={t.myApps} />
+          <ArrowLink href={path(lang, "/apps")} label={t.myApps} />
         </div>
         {apps.map((app) => {
           // Фон картки: оптимізована картинка (оригінали важать по 2 МБ)
@@ -51,20 +61,11 @@ export function Apps({ lang }: { lang: Lang }) {
           return (
             <Link
               key={app.key}
-              href={path(lang, app.href)}
+              href={path(lang, app.href ?? "/apps")}
               className={`card card--app card--${app.key}`}
               style={{ "--img": `url(${bg})` } as CSSProperties}
             >
-              <Image
-                src={badge}
-                alt={t.inDevelopment}
-                className={`card__badge card__badge--${lang} theme-light-only`}
-              />
-              <Image
-                src={badgeDark}
-                alt={t.inDevelopment}
-                className={`card__badge card__badge--${lang} theme-dark-only`}
-              />
+              <DevBadge lang={lang} className={`card__badge card__badge--${lang}`} />
               <h2>{t.apps[app.key]}</h2>
               {app.art && (
                 <>

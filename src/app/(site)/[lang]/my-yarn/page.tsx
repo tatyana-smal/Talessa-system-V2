@@ -36,7 +36,7 @@ export default async function MyYarnPage({ params }: PageProps<"/[lang]/my-yarn"
         <Crumbs
           lang={lang}
           trail={[
-            { label: header[lang].apps, href: path(lang, "#apps") },
+            { label: header[lang].apps, href: path(lang, "/apps") },
             { label: footer[lang].appsLinks.yarn },
           ]}
           className="yarn-crumbs"

@@ -53,7 +53,7 @@ export function Hero({ lang }: { lang: Lang }) {
         </h1>
         <p>{t.heroText}</p>
         <div className="hero__actions">
-          <ButtonLink href={path(lang, "#apps")} size="lg" className="btn">
+          <ButtonLink href={path(lang, "/apps")} size="lg" className="btn">
             <span className="only-desktop">{t.exploreApps}</span>
             <span className="only-compact">{t.exploreAppsShort}</span>
           </ButtonLink>

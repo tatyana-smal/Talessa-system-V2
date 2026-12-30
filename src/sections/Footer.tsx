@@ -31,7 +31,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <nav className="footer__col" aria-label={t.pages}>
           <h3>{t.pages}</h3>
           <ul>
-            <li><Link href={path(lang, "#apps")}>{h.apps}</Link></li>
+            <li><Link href={path(lang, "/apps")}>{h.apps}</Link></li>
             <li><Link href={path(lang, "/about")}>{h.design}</Link></li>
             <li><Link href={path(lang, "/blog")}>{h.blog}</Link></li>
             <li><Link href={path(lang, "/about")}>{h.about}</Link></li>
@@ -44,7 +44,7 @@ export function Footer({ lang }: { lang: Lang }) {
             <li><Link href={path(lang, "/my-yarn")}>{t.appsLinks.yarn}</Link></li>
             <li><Link href={path(lang, "/health")}>{t.appsLinks.health}</Link></li>
             <li>
-              <Link href={path(lang, "#apps")}>{t.appsLinks.plants}</Link>{" "}
+              <Link href={path(lang, "/apps")}>{t.appsLinks.plants}</Link>{" "}
               <span className="footer__soon">({t.inDevelopment})</span>
             </li>
           </ul>

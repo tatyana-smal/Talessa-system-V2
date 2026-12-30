@@ -33,7 +33,7 @@ export default async function HealthPage({ params }: PageProps<"/[lang]/health">
         <Crumbs
           lang={lang}
           trail={[
-            { label: header[lang].apps, href: path(lang, "#apps") },
+            { label: header[lang].apps, href: path(lang, "/apps") },
             { label: footer[lang].appsLinks.health },
           ]}
           className="yarn-crumbs"

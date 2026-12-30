@@ -40,7 +40,7 @@ export function Header({ lang }: { lang: Lang }) {
   // Поки сторінки «Дизайн» немає, вона веде на «Про мене».
   // `page` позначає пункт, який підсвічується на цій сторінці.
   const links = [
-    { href: path(lang, "#apps"), label: t.apps },
+    { href: path(lang, "/apps"), label: t.apps, page: path(lang, "/apps") },
     { href: path(lang, "/about"), label: t.design },
     { href: path(lang, "/blog"), label: t.blog, page: path(lang, "/blog") },
     { href: path(lang, "/about"), label: t.about, page: path(lang, "/about") },
