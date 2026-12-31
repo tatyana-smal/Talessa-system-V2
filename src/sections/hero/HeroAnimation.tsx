@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import pictureLight from "@/assets/img/hero-anim/picture.webp";
 import pictureDark from "@/assets/img/hero-anim/picture-dark.webp";
 import wallLight from "@/assets/img/hero-anim/wall.webp";
@@ -32,6 +32,8 @@ const SOURCES: Record<HeroLayout, Record<HeroTheme, HeroSources>> = {
 const QUERIES = ["(max-width: 600px)", "(max-width: 1100px)"];
 /** За скільки секунд рух плавно набирає силу після старту. */
 const RAMP = 1.5;
+/** Пауза між кадрами, мс: 30 за секунду вистачає для повільних рухів і вдвічі менше вантажить пристрій. */
+const FRAME = 1000 / 30;
 
 /** Яка розмітка hero зараз на екрані; на сервері ще невідомо. */
 function useLayout() {
@@ -58,7 +60,7 @@ export interface HeroAnimationProps {
 
 /**
  * Живий шар поверх нерухомої картинки hero: кіт дихає, над чашкою пара, листя й тіні ледь рухаються.
- * Поки шар не готовий (або браузер не дає WebGL), видно звичайну картинку.
+ * Поки шар не готовий видно звичайну картинку; без апаратного прискорення лишається вона, без кнопки.
  * Для відвідувачів, які просять менше руху, анімація не стартує сама; кнопка в куті зупиняє й запускає її.
  */
 export function HeroAnimation({ pauseLabel, playLabel }: HeroAnimationProps) {
@@ -66,12 +68,14 @@ export function HeroAnimation({ pauseLabel, playLabel }: HeroAnimationProps) {
   const reduced = useReducedMotion();
   const [choice, setChoice] = useState<boolean | null>(null);
   const playing = choice ?? !reduced;
+  const [unsupported, setUnsupported] = useState(false);
+  const markUnsupported = useCallback(() => setUnsupported(true), []);
 
-  if (!layout) return null;
+  if (!layout || unsupported) return null;
   return (
     <>
       {/* інша розмітка — інший canvas: у кожного свої шейдер і текстури */}
-      <HeroCanvas key={layout} layout={layout} playing={playing} />
+      <HeroCanvas key={layout} layout={layout} playing={playing} onUnsupported={markUnsupported} />
       <button
         type="button"
         className="absolute right-4 bottom-4 z-10 grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-canvas text-caption text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
@@ -85,7 +89,15 @@ export function HeroAnimation({ pauseLabel, playLabel }: HeroAnimationProps) {
   );
 }
 
-function HeroCanvas({ layout, playing }: { layout: HeroLayout; playing: boolean }) {
+function HeroCanvas({
+  layout,
+  playing,
+  onUnsupported,
+}: {
+  layout: HeroLayout;
+  playing: boolean;
+  onUnsupported: () => void;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
   const scene = useRef<HeroScene | null>(null);
   const time = useRef(0);
@@ -107,8 +119,12 @@ function HeroCanvas({ layout, playing }: { layout: HeroLayout; playing: boolean 
     const canvas = ref.current;
     if (!canvas || !theme || !started) return;
     scene.current ??= createHeroScene(canvas, layout);
+    if (!scene.current) {
+      onUnsupported();
+      return;
+    }
     let cancelled = false;
-    scene.current?.load(theme, SOURCES[layout][theme]).then(
+    scene.current.load(theme, SOURCES[layout][theme]).then(
       () => {
         if (!cancelled) setReady(theme);
       },
@@ -119,7 +135,7 @@ function HeroCanvas({ layout, playing }: { layout: HeroLayout; playing: boolean 
     return () => {
       cancelled = true;
     };
-  }, [theme, started, layout]);
+  }, [theme, started, layout, onUnsupported]);
 
   const visible = ready !== null && ready === theme;
 
@@ -131,9 +147,12 @@ function HeroCanvas({ layout, playing }: { layout: HeroLayout; playing: boolean 
     let onScreen = true;
     const draw = () => scene.current?.draw(theme, time.current, Math.min(1, time.current / RAMP));
     const tick = (now: number) => {
-      if (last !== null) time.current += Math.min(0.05, (now - last) / 1000);
-      last = now;
-      draw();
+      // 1 мс запасу: кадри екрана приходять трохи нерівно
+      if (last === null || now - last >= FRAME - 1) {
+        if (last !== null) time.current += Math.min(0.05, (now - last) / 1000);
+        last = now;
+        draw();
+      }
       frame = requestAnimationFrame(tick);
     };
     const update = () => {

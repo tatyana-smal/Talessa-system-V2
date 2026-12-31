@@ -18,8 +18,8 @@ export function Footer({ lang }: { lang: Lang }) {
       <div className="footer__grid">
         <div className="footer__brand">
           <Link href={path(lang)} className="footer__logo" aria-label="Talessa">
-            <Image src={logo} alt="Talessa" className="theme-light-only" />
-            <Image src={logoDark} alt="Talessa" className="theme-dark-only" />
+            <Image src={logo} alt="Talessa" sizes="180px" className="theme-light-only" />
+            <Image src={logoDark} alt="Talessa" sizes="180px" className="theme-dark-only" />
           </Link>
           <p>{t.tagline}</p>
           <LangToggle lang={lang} label={h.switchTo} />

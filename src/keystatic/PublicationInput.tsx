@@ -1,5 +1,5 @@
-"use client";
-
+// Без "use client" навмисно: конфіг читають і сторінки блогу, і з цією директивою
+// весь редактор адмінки (2,5 МБ) завантажувався б відвідувачам.
 import { Radio, RadioGroup } from "@keystar/ui/radio";
 import { Flex } from "@keystar/ui/layout";
 import { fields, type FormFieldInputProps } from "@keystatic/core";

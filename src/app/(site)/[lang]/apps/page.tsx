@@ -51,7 +51,7 @@ export default async function AppsPage({ params }: PageProps<"/[lang]/apps">) {
                   )}
                 </h2>
                 {/* бірка в тексті стоїть після назви, а видно її в куті фото */}
-                <DevBadge lang={lang} className="pointer-events-none absolute top-4 right-4 h-auto w-1/2 object-contain object-right" />
+                <DevBadge lang={lang} sizes="(min-width: 448px) 200px, 50vw" className="pointer-events-none absolute top-4 right-4 h-auto w-1/2 object-contain object-right" />
               </div>
             </article>
           </li>

@@ -185,10 +185,15 @@ export interface HeroScene {
   draw: (theme: HeroTheme, time: number, amplitude: number) => void;
 }
 
-/** Повертає `null`, якщо браузер не дає WebGL: тоді лишається нерухома картинка. */
+/** Повертає `null`, якщо браузер не дає WebGL з апаратним прискоренням: тоді лишається нерухома картинка. */
 export function createHeroScene(canvas: HTMLCanvasElement, layout: HeroLayout): HeroScene | null {
   const place = layout === "desktop" ? null : PLACE[layout];
-  const gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false });
+  const gl = canvas.getContext("webgl", {
+    premultipliedAlpha: true,
+    antialias: false,
+    // без відеокарти кожен кадр рахував би процесор, і сторінка гальмувала б
+    failIfMajorPerformanceCaveat: true,
+  });
   if (!gl) return null;
 
   const program = gl.createProgram()!;

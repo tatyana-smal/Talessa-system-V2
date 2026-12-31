@@ -33,12 +33,12 @@ export const apps: App[] = [
 ];
 
 /** Бірка «У розробці»: картинка під мову й тему. Місце задає `className`. */
-export function DevBadge({ lang, className }: { lang: Lang; className: string }) {
+export function DevBadge({ lang, className, sizes = "173px" }: { lang: Lang; className: string; sizes?: string }) {
   const alt = home[lang].inDevelopment;
   return (
     <>
-      <Image src={lang === "uk" ? badgeUk : badgeEn} alt={alt} className={`${className} theme-light-only`} />
-      <Image src={lang === "uk" ? badgeUkDark : badgeEnDark} alt={alt} className={`${className} theme-dark-only`} />
+      <Image src={lang === "uk" ? badgeUk : badgeEn} alt={alt} sizes={sizes} className={`${className} theme-light-only`} />
+      <Image src={lang === "uk" ? badgeUkDark : badgeEnDark} alt={alt} sizes={sizes} className={`${className} theme-dark-only`} />
     </>
   );
 }
