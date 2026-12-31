@@ -352,4 +352,6 @@
 @media (prefers-reduced-motion: reduce) {
   .about-focus .about-icon path,
   .about-card__skein svg { animation: none; stroke-dashoffset: 0; }
+  /* поява лишається, але без зсуву */
+  .reveal[data-ready] :is(h2, li)[data-reveal] { translate: none; }
 }

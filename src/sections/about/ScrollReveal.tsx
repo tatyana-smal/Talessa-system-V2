@@ -11,7 +11,8 @@ const HOLD = 0.4;
  * Зі `stagger` прокрутка лише запускає появу, а далі елементи йдуть самі через рівні проміжки:
  * паузи в прокручуванні її не зупиняють.
  * З `pin` на широкому екрані вміст трохи стоїть на місці.
- * Без JavaScript і при `prefers-reduced-motion` усе видно одразу й нічого не закріплюється.
+ * Без JavaScript усе видно одразу. При `prefers-reduced-motion` елементи лише плавно проявляються
+ * (без зсуву, див. `about.css`) і нічого не закріплюється.
  */
 export function ScrollReveal({
   pin = false,
@@ -44,8 +45,8 @@ export function ScrollReveal({
       items.forEach((item, index) => {
         if ("shown" in item.dataset) return;
         const due = stagger === undefined ? item.getBoundingClientRect().top < view * 0.85 : started;
-        if (!due && !reduced.matches) return;
-        if (stagger !== undefined) item.style.transitionDelay = reduced.matches ? "" : `${index * stagger}ms`;
+        if (!due) return;
+        if (stagger !== undefined) item.style.transitionDelay = `${index * stagger}ms`;
         item.dataset.shown = "";
       });
     };
