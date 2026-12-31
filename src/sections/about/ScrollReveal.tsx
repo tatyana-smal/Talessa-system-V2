@@ -5,12 +5,16 @@ import { useEffect, useRef, type ReactNode } from "react";
 /** Скільки закріплений блок ще стоїть на місці під час прокручування, у частках висоти екрана */
 const HOLD = 0.4;
 
+/** Адреси, з яких уже переходили далі: після повернення туди все видно одразу. */
+const seen = new Set<string>();
+
 /**
  * Секція, у якій елементи з `data-reveal` з'являються під час прокручування (і лишаються).
  * Без `stagger` кожен елемент з'являється, коли доходить до нього прокрутка.
  * Зі `stagger` прокрутка лише запускає появу, а далі елементи йдуть самі через рівні проміжки:
  * паузи в прокручуванні її не зупиняють.
  * З `pin` на широкому екрані вміст трохи стоїть на місці.
+ * Після переходу на іншу сторінку й повернення все видно одразу, поява не повторюється.
  * Без JavaScript усе видно одразу. При `prefers-reduced-motion` елементи лише плавно проявляються
  * (без зсуву, див. `about.css`) і нічого не закріплюється.
  */
@@ -62,7 +66,9 @@ export function ScrollReveal({
       reveal();
     };
 
-    root.dataset.ready = "";
+    const page = window.location.pathname;
+    // на вже переглянутій сторінці нічого не ховаємо
+    if (!seen.has(page)) root.dataset.ready = "";
     layout();
     const observer = new ResizeObserver(layout);
     observer.observe(content);
@@ -74,6 +80,11 @@ export function ScrollReveal({
       window.removeEventListener("resize", layout);
       window.removeEventListener("scroll", reveal);
       reduced.removeEventListener("change", layout);
+      // перехід на іншу сторінку (а не перезапуск ефекту): Next.js лишає цю в пам'яті, тож показуємо все
+      if (window.location.pathname !== page) {
+        seen.add(page);
+        items.forEach((item) => (item.dataset.shown = ""));
+      }
     };
   }, [pin, stagger]);
 
