@@ -15,14 +15,16 @@ import { HeroAnimation } from "./hero/HeroAnimation";
 /** Hero зі старого проєкту: одна картина на розмір екрана, текст поверх, розміри в cqw. На десктопі картина оживає. */
 export function Hero({ lang }: { lang: Lang }) {
   const t = home[lang];
-  // Картинки обох тем ліниві: прихована темою не завантажується
+  // Світла тема за замовчуванням: її картинка найбільша на першому екрані (LCP), тому вантажиться одразу.
+  // Темна лінива: поки тема світла, вона не завантажується
   const pictures = [
     { theme: "theme-light-only", desktop: heroDesktop, tablet: heroTablet, mobile: heroMobile },
     { theme: "theme-dark-only", desktop: heroDesktopDark, tablet: heroTabletDark, mobile: heroMobileDark },
   ].map(({ theme, desktop, tablet, mobile }) => {
     const common = { alt: "", sizes: "100vw" };
-    const lazy = { ...common, loading: "lazy" as const, fetchPriority: "high" as const };
-    const { srcSet, ...img } = getImageProps({ ...lazy, src: mobile }).props;
+    const loading = theme === "theme-light-only" ? ("eager" as const) : ("lazy" as const);
+    const first = { ...common, loading, fetchPriority: "high" as const };
+    const { srcSet, ...img } = getImageProps({ ...first, src: mobile }).props;
     return {
       theme,
       img,
