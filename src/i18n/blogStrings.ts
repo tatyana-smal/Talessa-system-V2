@@ -15,7 +15,7 @@ export const previewBanner: Record<Lang, { text: string; exit: string }> = {
 /** Тексти сторінок блогу. Самі записи поки є лише українською. */
 export const blogPage: Record<
   Lang,
-  { title: string; description: string; empty: string; others: string; tags: string }
+  { title: string; description: string; empty: string; others: string; tags: string; filter: string; allCategories: string }
 > = {
   uk: {
     title: "Блог",
@@ -23,6 +23,8 @@ export const blogPage: Record<
     empty: "Поки що тут немає записів.",
     others: "Інші записи",
     tags: "Теги",
+    filter: "Фільтр по категоріям",
+    allCategories: "Усі категорії",
   },
   en: {
     title: "Blog",
@@ -30,5 +32,7 @@ export const blogPage: Record<
     empty: "There are no posts yet.",
     others: "Other posts",
     tags: "Tags",
+    filter: "Filter by category",
+    allCategories: "All categories",
   },
 };

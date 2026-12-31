@@ -30,6 +30,8 @@ export interface PostSummary {
   title: string;
   type: Entry["type"];
   year: string;
+  /** Тема запису (поле Category в адмінці); порожній рядок, якщо не задана. */
+  category: string;
   tags: string[];
   summary: string;
   cover: Picture | null;
@@ -95,6 +97,7 @@ async function summarize(slug: string, entry: Entry, source = deployed): Promise
     type: entry.type,
     // рік проєкту з адмінки, а якщо поле порожнє, то рік дати публікації
     year: entry.year ? String(entry.year) : (entry.status.date?.slice(0, 4) ?? ""),
+    category: entry.category.trim(),
     tags: entry.tags.map((tag) => tag.trim()).filter(Boolean),
     summary: entry.summary,
     cover: await picture(entry.cover, source),

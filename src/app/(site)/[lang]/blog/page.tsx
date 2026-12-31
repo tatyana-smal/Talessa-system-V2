@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { blogPage } from "@/i18n/blogStrings";
 import { getPosts } from "@/lib/blog";
-import { PostGrid } from "@/sections/blog/PostGrid";
+import { BlogList } from "@/sections/blog/BlogList";
 import { Crumbs } from "@/sections/Crumbs";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/blog">): Promise<Metadata> {
@@ -24,7 +24,7 @@ export default async function BlogPage({ params }: PageProps<"/[lang]/blog">) {
       <Crumbs lang={lang} trail={[{ label: t.title }]} />
       <h1 className="font-heading text-display text-ink">{t.title}</h1>
       {posts.length > 0 ? (
-        <PostGrid lang={lang} posts={posts} heading="h2" />
+        <BlogList lang={lang} posts={posts} />
       ) : (
         <p className="text-body text-ink-muted">{t.empty}</p>
       )}
