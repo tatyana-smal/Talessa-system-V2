@@ -14,7 +14,7 @@ export const previewBanner: Record<Lang, { text: string; exit: string }> = {
   ru: { text: "Режим превью: видны черновики.", exit: "Выйти из превью" },
 };
 
-/** Тексти сторінок блогу. Самі записи поки є лише українською. */
+/** Тексти сторінок блогу. Переклади самих записів вписують в адмінці. */
 export const blogPage: Record<
   Lang,
   { title: string; description: string; empty: string; others: string; tags: string; filter: string; allCategories: string }

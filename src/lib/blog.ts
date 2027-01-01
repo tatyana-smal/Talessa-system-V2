@@ -7,6 +7,8 @@ import { createReader } from "@keystatic/core/reader";
 import { cacheLife } from "next/cache";
 import sharp from "sharp";
 import keystaticConfig from "../../keystatic.config";
+import { defaultLang, locales } from "@/i18n/config";
+import type { Lang } from "@/i18n/config";
 import { previewReader, previewSrc, readPublicFile } from "./preview";
 
 /*
@@ -14,6 +16,8 @@ import { previewReader, previewSrc, readPublicFile } from "./preview";
  * `published` і `scheduled` з датою не пізніше сьогодні. Чернетки відсіюються тут,
  * тому їх не бачить ні список, ні generateStaticParams, ні пряма адреса.
  * Виняток один: `getPreviewPost` для режиму превʼю.
+ * Мови: поля запису українські, переклади лежать у `en` і `ru`; порожнє поле перекладу
+ * замінюється українським.
  */
 
 const reader = createReader(process.cwd(), keystaticConfig);
@@ -27,6 +31,8 @@ export interface Picture {
 
 export interface PostSummary {
   slug: string;
+  /** Мова назви запису: українська, якщо перекладу немає. */
+  textLang: Lang;
   title: string;
   type: Entry["type"];
   year: string;
@@ -44,6 +50,7 @@ export interface Post extends PostSummary {
   ogImage: Picture | null;
   /** Текст запису: дерево Markdoc у вигляді звичайних об'єктів (щоб його можна було кешувати). */
   body: RenderableTreeNode;
+  bodyLang: Lang;
 }
 
 type Entry = Awaited<ReturnType<typeof reader.collections.blog.all>>[number]["entry"];
@@ -55,6 +62,9 @@ function isVisible({ status }: Entry) {
   if (status.status === "published") return true;
   return status.status === "scheduled" && status.date !== null && status.date <= today();
 }
+
+/** Чи показувати запис у цій версії сайту. */
+const shownIn = (entry: Entry, lang: Lang) => entry.languages[lang];
 
 /** Звідки брати байти картинки і яку адресу віддати сторінці. */
 interface Source {
@@ -90,18 +100,23 @@ async function picture(src: string | null, source: Source): Promise<Picture | nu
   }
 }
 
-async function summarize(slug: string, entry: Entry, source = deployed): Promise<PostSummary> {
+const cleanTags = (tags: readonly string[]) => tags.map((tag) => tag.trim()).filter(Boolean);
+
+async function summarize(slug: string, entry: Entry, lang: Lang, source = deployed): Promise<PostSummary> {
+  const translated = lang === "uk" ? null : entry[lang];
+  const tags = cleanTags(translated?.tags ?? []);
   return {
     slug,
-    title: entry.title,
+    textLang: translated?.title.trim() ? lang : "uk",
+    title: translated?.title.trim() || entry.title,
     type: entry.type,
     // рік проєкту з адмінки, а якщо поле порожнє, то рік дати публікації
     year: entry.year ? String(entry.year) : (entry.status.date?.slice(0, 4) ?? ""),
-    category: entry.category.trim(),
-    tags: entry.tags.map((tag) => tag.trim()).filter(Boolean),
-    summary: entry.summary,
+    category: translated?.category.trim() || entry.category.trim(),
+    tags: tags.length > 0 ? tags : cleanTags(entry.tags),
+    summary: translated?.summary.trim() || entry.summary,
     cover: await picture(entry.cover, source),
-    coverAlt: entry.coverAlt,
+    coverAlt: translated?.coverAlt.trim() || entry.coverAlt,
   };
 }
 
@@ -112,9 +127,21 @@ async function visibleEntries() {
     .sort((a, b) => (a.entry.order ?? Infinity) - (b.entry.order ?? Infinity) || a.slug.localeCompare(b.slug));
 }
 
+type Content = Entry["content"] | Entry["en"]["content"];
+
+const parse = async (content: Content) => (typeof content === "function" ? await content() : content).node;
+
+/** Текст мовою сторінки, а якщо його немає, то український. */
+async function localized(entry: Entry, lang: Lang) {
+  if (lang !== "uk") {
+    const node = await parse(entry[lang].content);
+    if (node.children.length > 0) return { node, bodyLang: lang };
+  }
+  return { node: await parse(entry.content), bodyLang: "uk" as const };
+}
+
 /** Текст запису з розмірами картинок, доданими з файлів. */
-async function body(entry: Entry, source: Source): Promise<RenderableTreeNode> {
-  const { node } = typeof entry.content === "function" ? await entry.content() : entry.content;
+async function body(node: Awaited<ReturnType<typeof parse>>, source: Source): Promise<RenderableTreeNode> {
   for (const child of node.walk()) {
     if (child.type !== "image") continue;
     const size = await picture(child.attributes.src, source);
@@ -133,13 +160,15 @@ async function body(entry: Entry, source: Source): Promise<RenderableTreeNode> {
   return JSON.parse(JSON.stringify(tree));
 }
 
-async function fullPost(slug: string, entry: Entry, source = deployed): Promise<Post> {
+async function fullPost(slug: string, entry: Entry, lang: Lang, source = deployed): Promise<Post> {
+  const { node, bodyLang } = await localized(entry, lang);
   return {
-    ...(await summarize(slug, entry, source)),
+    ...(await summarize(slug, entry, lang, source)),
     seoTitle: entry.seoTitle,
     metaDescription: entry.metaDescription,
     ogImage: await picture(entry.ogImage, source),
-    body: await body(entry, source),
+    body: await body(node, source),
+    bodyLang,
   };
 }
 
@@ -147,24 +176,46 @@ async function fullPost(slug: string, entry: Entry, source = deployed): Promise<
 // тому запланований запис з'являється без нової публікації
 const life = process.env.NODE_ENV === "development" ? { revalidate: 1, expire: 300 } : { revalidate: 3600, expire: 86400 };
 
-export async function getPosts(): Promise<PostSummary[]> {
+/** Адреси всіх видимих записів, будь-якою мовою. */
+export async function getSlugs(): Promise<string[]> {
   "use cache";
   cacheLife(life);
-  const entries = await visibleEntries();
-  return Promise.all(entries.map(({ slug, entry }) => summarize(slug, entry)));
+  return (await visibleEntries()).map(({ slug }) => slug);
 }
 
-export async function getPost(slug: string): Promise<Post | null> {
+export async function getPosts(lang: Lang): Promise<PostSummary[]> {
+  "use cache";
+  cacheLife(life);
+  const entries = (await visibleEntries()).filter(({ entry }) => shownIn(entry, lang));
+  return Promise.all(entries.map(({ slug, entry }) => summarize(slug, entry, lang)));
+}
+
+/** `"elsewhere"`: запис є, але не в цій мовній версії. */
+export async function getPost(slug: string, lang: Lang): Promise<Post | "elsewhere" | null> {
   "use cache";
   cacheLife(life);
   const found = (await visibleEntries()).find((post) => post.slug === slug);
-  return found ? fullPost(slug, found.entry) : null;
+  if (!found) return null;
+  return shownIn(found.entry, lang) ? fullPost(slug, found.entry, lang) : "elsewhere";
+}
+
+async function previewEntry(slug: string, token: string | null) {
+  if (!/^[a-z0-9-]+$/.test(slug)) return null;
+  return (await previewReader(token).collections.blog.read(slug)) as Entry | null;
+}
+
+/** Перша мова, у якій показується запис: з неї починається превʼю. */
+export async function getPreviewLang(slug: string, token: string | null): Promise<Lang> {
+  const entry = await previewEntry(slug, token);
+  return (entry && locales.find((lang) => shownIn(entry, lang))) || defaultLang;
 }
 
 /** Запис із будь-яким статусом, свіжий і без кешу. Викликати лише в режимі превʼю. */
-export const getPreviewPost = cache(async (slug: string, token: string | null): Promise<Post | null> => {
-  if (!/^[a-z0-9-]+$/.test(slug)) return null;
-  const entry = await previewReader(token).collections.blog.read(slug);
-  if (!entry) return null;
-  return fullPost(slug, entry as Entry, { read: (src) => readPublicFile(src, token), url: previewSrc });
-});
+export const getPreviewPost = cache(
+  async (slug: string, lang: Lang, token: string | null): Promise<Post | "elsewhere" | null> => {
+    const entry = await previewEntry(slug, token);
+    if (!entry) return null;
+    if (!shownIn(entry, lang)) return "elsewhere";
+    return fullPost(slug, entry, lang, { read: (src) => readPublicFile(src, token), url: previewSrc });
+  },
+);

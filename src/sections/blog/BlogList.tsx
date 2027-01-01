@@ -15,7 +15,7 @@ export function BlogList({ lang, posts }: { lang: Lang; posts: PostSummary[] }) 
   const t = blogPage[lang];
   const [category, setCategory] = useState("");
   const categories = [...new Set(posts.map((post) => post.category).filter(Boolean))].sort((a, b) =>
-    a.localeCompare(b, "uk"),
+    a.localeCompare(b, lang),
   );
   // вибрана категорія могла зникнути після оновлення записів: тоді знову показуємо всі
   const selected = categories.includes(category) ? category : "";

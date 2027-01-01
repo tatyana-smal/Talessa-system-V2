@@ -13,6 +13,26 @@ const hint = (text: string) =>
     ...text.split("**").map((part, i) => (i % 2 ? createElement("strong", { key: i }, part) : part)),
   ) as unknown as string;
 
+/**
+ * Переклад статті. Порожнє поле сайт замінює українським (`src/lib/blog.ts`),
+ * тому переклад можна додавати пізніше й частинами.
+ */
+const translation = (language: string) =>
+  fields.object(
+    {
+      title: fields.text({ label: `Title (${language})` }),
+      summary: fields.text({ label: `Short description (${language})`, multiline: true }),
+      category: fields.text({ label: `Category (${language})` }),
+      tags: fields.array(fields.text({ label: "Tag" }), {
+        label: `Tags (${language})`,
+        itemLabel: (props) => props.value,
+      }),
+      coverAlt: fields.text({ label: `Cover image description (${language})` }),
+      content: fields.markdoc({ label: `Post text (${language})`, options: { image: images } }),
+    },
+    { label: `${language} version`, description: "Порожні поля на сайті замінюються українськими." },
+  );
+
 // На живому сайті адмінка зберігає прямо в GitHub (гілка main), локально пише у файли проєкту.
 // NEXT_PUBLIC_KEYSTATIC_GITHUB=1 вмикає GitHub-режим і локально, наприклад щоб створити GitHub App.
 const useGitHub =
@@ -30,7 +50,6 @@ export default config({
       path: "content/blog/*/",
       slugField: "slug",
       previewUrl: "/api/preview/start?slug={slug}",
-      entryLayout: "content",
       format: { contentField: "content" },
       // Тип `columns` знає лише поля з простим значенням; `status` показує текст через `toString`
       columns: ["order", "status" as "order"],
@@ -57,6 +76,18 @@ export default config({
           description:
             "Draft: чернетка, ще пишеться. Published: готова, показується на сайті. Scheduled: запланована на певну дату.",
         }),
+        languages: fields.object(
+          {
+            uk: fields.checkbox({ label: "Ukrainian", defaultValue: true }),
+            en: fields.checkbox({ label: "English", defaultValue: true }),
+            ru: fields.checkbox({ label: "Russian", defaultValue: true }),
+          },
+          {
+            label: "Show in languages",
+            description:
+              "У яких версіях сайту є ця стаття. Основні поля українські; переклади в блоках English version і Russian version.",
+          },
+        ),
         order: fields.integer({
           label: "Order",
           description:
@@ -125,6 +156,8 @@ export default config({
           description: "Тут пишіть статтю. Можна чергувати текст, заголовки й картинки. Картинки в тексті мають бути у форматі WebP.",
           options: { image: images },
         }),
+        en: translation("English"),
+        ru: translation("Russian"),
       },
     }),
   },

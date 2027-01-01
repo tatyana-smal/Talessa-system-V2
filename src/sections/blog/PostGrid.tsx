@@ -27,7 +27,7 @@ export function PostGrid({ lang, posts, heading: Heading }: { lang: Lang; posts:
                 className="aspect-blog-cover w-full object-cover"
               />
             )}
-            <div className="flex flex-col gap-3 p-6 wrap-anywhere" lang="uk">
+            <div className="flex flex-col gap-3 p-6 wrap-anywhere" lang={post.textLang}>
               <Heading className="font-heading text-lead font-semibold text-ink">
                 <Link href={path(lang, `/blog/${post.slug}`)} className="outline-none after:absolute after:inset-0">
                   {post.title}

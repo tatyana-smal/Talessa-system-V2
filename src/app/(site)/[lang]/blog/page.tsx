@@ -17,7 +17,7 @@ export default async function BlogPage({ params }: PageProps<"/[lang]/blog">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = blogPage[lang];
-  const posts = await getPosts();
+  const posts = await getPosts(lang);
 
   return (
     <main className="mx-auto flex w-full max-w-page flex-1 flex-col gap-6 px-4 pt-8 md:px-8 lg:mt-8">
