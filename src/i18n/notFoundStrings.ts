@@ -19,4 +19,11 @@ export const notFoundPage: Record<
     home: "Back to the home page",
     catAlt: "A cat asleep in a knitted blanket",
   },
+  ru: {
+    crumb: "Страница не найдена",
+    title: "Здесь пока пусто",
+    text: "Такой страницы ещё нет или она переехала. Пока котик спит, вернитесь на главную.",
+    home: "Вернуться на главную",
+    catAlt: "Спящий кот в вязаном пледе",
+  },
 };

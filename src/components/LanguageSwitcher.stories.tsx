@@ -11,10 +11,10 @@ const meta = {
     docs: {
       description: {
         component: `
-Перемикач мови сайту (UA / EN) у шапці. Пігулка показує тільки поточну мову; натискання розгортає її й показує всі мови.
+Перемикач мови сайту (UA / EN / RU) у шапці. Пігулка показує тільки поточну мову; натискання розгортає її й показує всі мови.
 
 ### Параметри
-- \`lang\`: поточна мова сторінки, \`uk\` або \`en\`.
+- \`lang\`: поточна мова сторінки, \`uk\`, \`en\` або \`ru\`.
 - \`label\`: підпис групи для екранних читачів, наприклад «Мова».
 - \`disabled\`: вимкнений перемикач, \`false\` за замовчуванням.
 - \`loading\`: стан «у процесі», \`false\` за замовчуванням.
@@ -48,7 +48,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
     },
   },
   argTypes: {
-    lang: { control: "select", options: ["uk", "en"] },
+    lang: { control: "select", options: ["uk", "en", "ru"] },
     disabled: { control: "boolean" },
     loading: { control: "boolean" },
   },

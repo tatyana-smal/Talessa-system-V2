@@ -4,12 +4,14 @@ import type { Lang } from "./config";
 export const postTypes: Record<Lang, { article: string; "case-study": string; note: string }> = {
   uk: { article: "Стаття", "case-study": "Кейс", note: "Нотатка" },
   en: { article: "Article", "case-study": "Case study", note: "Note" },
+  ru: { article: "Статья", "case-study": "Кейс", note: "Заметка" },
 };
 
 /** Плашка режиму превʼю (її бачить лише редактор). */
 export const previewBanner: Record<Lang, { text: string; exit: string }> = {
   uk: { text: "Режим превʼю: видно чернетки.", exit: "Вийти з превʼю" },
   en: { text: "Preview mode: drafts are visible.", exit: "Exit preview" },
+  ru: { text: "Режим превью: видны черновики.", exit: "Выйти из превью" },
 };
 
 /** Тексти сторінок блогу. Самі записи поки є лише українською. */
@@ -34,5 +36,14 @@ export const blogPage: Record<
     tags: "Tags",
     filter: "Filter by category",
     allCategories: "All categories",
+  },
+  ru: {
+    title: "Блог",
+    description: "О творчестве, вязании, учёбе, дизайне, растениях и жизни в балансе.",
+    empty: "Пока здесь нет записей.",
+    others: "Другие записи",
+    tags: "Теги",
+    filter: "Фильтр по категориям",
+    allCategories: "Все категории",
   },
 };

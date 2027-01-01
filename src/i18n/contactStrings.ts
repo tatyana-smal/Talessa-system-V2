@@ -1,4 +1,5 @@
 import type { Lang } from './config'
+import { CONTACT_EMAIL } from '../config'
 
 /* Тексти форми взято дослівно з таблиці «Тексти форми зворотного зв'язку». */
 export interface ContactTexts {
@@ -123,5 +124,50 @@ export const contact: Record<Lang, ContactTexts> = {
     developerEntity: 'Legal entity',
     developerAddressLabel: 'Mailing address',
     developerAddressNote: 'This is a mailing address, not a place for visits.',
+  },
+  ru: {
+    title: 'Написать мне',
+    intro: 'Есть вопрос, идея или хотите сотрудничать? Оставьте сообщение, и я отвечу на вашу почту.',
+    name: 'Имя (необязательно)',
+    email: 'Почта',
+    app: 'Приложение (необязательно)',
+    apps: [
+      { value: '', label: '' },
+      { value: 'My Yarn', label: 'My Yarn' },
+      { value: 'Health & Wellness Tracker', label: 'Health & Wellness Tracker' },
+      { value: 'Не о приложении', label: 'Не о приложении' },
+    ],
+    topic: 'Тема (необязательно)',
+    topics: [
+      { value: '', label: '' },
+      { value: 'Вопрос о приложении', label: 'Вопрос о приложении' },
+      { value: 'Сообщение об ошибке', label: 'Сообщение об ошибке' },
+      { value: 'Идея или предложение', label: 'Идея или предложение' },
+      { value: 'Сотрудничество', label: 'Сотрудничество' },
+      { value: 'Другое', label: 'Другое' },
+    ],
+    message: 'Сообщение',
+    messageHint: 'Введите не более 1000 символов',
+    submit: 'Отправить сообщение',
+    sending: 'Отправка…',
+    afterSubmit: 'Отвечу вам на почту в течение 3 рабочих дней.',
+    summaryTitle: 'Проверьте форму',
+    errorPrefix: 'Ошибка:',
+    emailEmpty: 'Введите почту',
+    emailInvalid: 'Почта должна быть в формате name@example.com',
+    messageEmpty: 'Введите сообщение',
+    messageTooLong: 'Сообщение должно быть не длиннее 1000 символов',
+    consent:
+      'Я соглашаюсь, что моё имя, email и сообщение будут обработаны, чтобы ответить мне. Подробнее в [Политике конфиденциальности](/privacy).',
+    needConsent: 'Нужно ваше согласие на обработку данных.',
+    success: 'Сообщение отправлено. Я отвечу вам на указанную почту в течение 3 рабочих дней.',
+    failure:
+      `Сообщение не отправлено из-за сбоя на сайте. Попробуйте отправить ещё раз или напишите мне на ${CONTACT_EMAIL}`,
+    trapLabel: 'Не заполняйте это поле',
+    or: 'Или напишите напрямую на',
+    developerTitle: 'О разработчике',
+    developerEntity: 'Юридическое лицо',
+    developerAddressLabel: 'Почтовый адрес',
+    developerAddressNote: 'Это адрес для переписки, а не для личных визитов.',
   },
 }

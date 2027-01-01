@@ -5,6 +5,7 @@ import type { Lang } from "@/i18n/config";
 
 // Мова для відвідувача без префікса в адресі: спершу збережений вибір (cookie),
 // потім мова браузера (Accept-Language), інакше українська.
+// Російську за мовою браузера не вмикаємо: тільки за вибором у перемикачі або адресою /ru.
 function getLang(request: NextRequest): Lang {
   const saved = request.cookies.get(LANG_COOKIE)?.value;
   if (saved && hasLocale(saved)) return saved;
@@ -12,7 +13,7 @@ function getLang(request: NextRequest): Lang {
   const accepted = request.headers.get("accept-language") ?? "";
   for (const part of accepted.split(",")) {
     const code = part.trim().split(";")[0].toLowerCase().split("-")[0];
-    if (hasLocale(code)) return code;
+    if (code !== "ru" && hasLocale(code)) return code;
   }
   return defaultLang;
 }

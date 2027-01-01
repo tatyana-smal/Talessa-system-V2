@@ -1,4 +1,4 @@
-export const locales = ["uk", "en"] as const;
+export const locales = ["uk", "en", "ru"] as const;
 export type Lang = (typeof locales)[number];
 export const defaultLang: Lang = "uk";
 

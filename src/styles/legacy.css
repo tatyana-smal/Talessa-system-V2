@@ -678,6 +678,8 @@
     gap: 2.051cqw;
   }
   .hero__content h1 { padding: 0 2.564cqw; font-size: 10.256cqw; }
+  /* російський заголовок довший: на 4 px менший (при ширині 375), щоб стати в 4 рядки */
+  .hero__content h1:lang(ru) { font-size: 9.19cqw; }
   .hero__content p { padding: 0 2.564cqw; font-size: 5.128cqw; }
   .hero__actions { gap: 4.103cqw; padding: 0 16.41cqw 0 4.103cqw; }
   .hero .btn { padding: 2.051cqw 4.103cqw; font-size: 4.103cqw; border-radius: 6.154cqw; }

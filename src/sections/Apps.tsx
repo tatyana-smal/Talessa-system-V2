@@ -65,7 +65,7 @@ export function Apps({ lang }: { lang: Lang }) {
               className={`card card--app card--${app.key}`}
               style={{ "--img": `url(${bg})` } as CSSProperties}
             >
-              <DevBadge lang={lang} className={`card__badge card__badge--${lang}`} />
+              <DevBadge lang={lang} className={`card__badge card__badge--${lang === "uk" ? "uk" : "en"}`} />
               <h2>{t.apps[app.key]}</h2>
               {app.art && (
                 <>

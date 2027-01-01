@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
   return {
     title: t.title,
     description: t.description,
-    alternates: { languages: { uk: "/uk/about", en: "/en/about" } },
+    alternates: { languages: { uk: "/uk/about", en: "/en/about", ru: "/ru/about" } },
   };
 }
 

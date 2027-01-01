@@ -10,6 +10,7 @@ import { Spinner } from "./ButtonContent";
 const options: { code: Lang; label: string }[] = [
   { code: "uk", label: "UA" },
   { code: "en", label: "EN" },
+  { code: "ru", label: "RU" },
 ];
 
 export interface LanguageSwitcherProps {

@@ -15,6 +15,7 @@ import { PreviewBanner } from "@/sections/PreviewBanner";
 const description = {
   uk: "Талесса (Talessa): застосунки, що турбуються про те, що для нас важливе.",
   en: "Talessa: apps that care about what matters to us.",
+  ru: "Талесса (Talessa): приложения, которые заботятся о том, что для нас важно.",
 };
 
 export function generateStaticParams() {
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     metadataBase: new URL(SITE_URL),
     title: { default: "Талесса — Talessa", template: "%s | Talessa" },
     description: description[lang],
-    alternates: { languages: { uk: "/uk", en: "/en" } },
+    alternates: { languages: { uk: "/uk", en: "/en", ru: "/ru" } },
     // Без title і description: кожна сторінка сама дає їх у og:title та og:description.
     // Сторінка, що задає власний openGraph, замінює цей блок цілком.
     openGraph: { type: "website", siteName: "Talessa", images: [OG_IMAGE] },
